@@ -141,21 +141,11 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
+        // Check if username already exists (username = local-part before @)
         using SqlCommand checkCmd = new(
             "SELECT COUNT(*) FROM dbo.Users WHERE Username = @u", connection);
         checkCmd.Parameters.AddWithValue("@u", username.Trim());
         if ((int)checkCmd.ExecuteScalar() > 0)
-        {
-            return false;
-        }
-
-        // Check if email already exists: exact match OR match the part before '@'
-        using SqlCommand checkEmail = new(
-            "SELECT COUNT(*) FROM dbo.Users WHERE Email = @e " +
-            "   OR LEFT(Email, CHARINDEX('@', Email + '@') - 1) = @localpart", connection);
-        checkEmail.Parameters.AddWithValue("@e", email.Trim());
-        checkEmail.Parameters.AddWithValue("@localpart", username.Trim());
-        if ((int)checkEmail.ExecuteScalar() > 0)
         {
             return false;
         }

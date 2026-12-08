@@ -130,4 +130,43 @@ public static class AppRepository
         command.Parameters.AddWithValue("@photo",
             (object?)ImageStore.ToBytes(application.Photo) ?? DBNull.Value);
     }
+
+    public static bool AddUser(string username, string password, string fullName,
+                               string email, string studentNumber, bool isAdmin)
+    {
+        using SqlConnection connection = Db.Open();
+
+        using SqlCommand checkCmd = new(
+            "SELECT COUNT(*) FROM dbo.Users WHERE Username = @u", connection);
+        checkCmd.Parameters.AddWithValue("@u", username.Trim());
+        if ((int)checkCmd.ExecuteScalar() > 0)
+        {
+            return false;
+        }
+
+        using SqlCommand checkEmail = new(
+            "SELECT COUNT(*) FROM dbo.Users WHERE Email = @e", connection);
+        checkEmail.Parameters.AddWithValue("@e", email.Trim());
+        if ((int)checkEmail.ExecuteScalar() > 0)
+        {
+            return false;
+        }
+
+        (string salt, string hash) = PasswordHasher.Hash(password);
+
+        using SqlCommand cmd = new(@"
+            INSERT INTO dbo.Users (Username, PasswordHash, Salt, FullName, Email, StudentNumber, IsAdmin)
+            VALUES (@u, @p, @s, @f, @e, @sn, @ia)", connection);
+        cmd.Parameters.AddWithValue("@u", username.Trim());
+        cmd.Parameters.AddWithValue("@p", hash);
+        cmd.Parameters.AddWithValue("@s", salt);
+        cmd.Parameters.AddWithValue("@f", fullName.Trim());
+        cmd.Parameters.AddWithValue("@e", email.Trim());
+        cmd.Parameters.AddWithValue("@sn",
+            string.IsNullOrWhiteSpace(studentNumber) ? (object)DBNull.Value : studentNumber.Trim());
+        cmd.Parameters.AddWithValue("@ia", isAdmin);
+
+        cmd.ExecuteNonQuery();
+        return true;
+    }
 }

@@ -1,3 +1,4 @@
+using System.Drawing;
 using scholarship_Application.Models;
 using scholarship_Application.Enums;
 
@@ -8,6 +9,23 @@ public partial class LoginForm : Form
     public LoginForm()
     {
         InitializeComponent();
+
+        var btnRegister = new Button
+        {
+            Text = "Create new account",
+            Location = new Point(10, 330),
+            Size = new Size(150, 30),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(148, 163, 184),
+            ForeColor = Color.White
+        };
+        btnRegister.FlatAppearance.BorderSize = 0;
+        btnRegister.Click += (s, e) =>
+        {
+            var reg = new RegisterForm();
+            reg.ShowDialog();
+        };
+        Controls.Add(btnRegister);
     }
 
     private void LoginForm_Load(object sender, EventArgs e)

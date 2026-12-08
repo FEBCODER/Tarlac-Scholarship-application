@@ -39,7 +39,6 @@
             // pnlMain
             // 
             pnlMain.BackColor = Color.White;
-            pnlMain.Controls.Add(Create_New_AccountBTN);
             pnlMain.Controls.Add(lblBrand);
             pnlMain.Controls.Add(lblTitle);
             pnlMain.Controls.Add(lblSubtitle);
@@ -61,18 +60,18 @@
             // 
             // Create_New_AccountBTN
             // 
-            Create_New_AccountBTN.BackColor = Color.Gray;
+            Create_New_AccountBTN.BackColor = Color.FromArgb(148, 163, 184);
             Create_New_AccountBTN.Cursor = Cursors.Hand;
             Create_New_AccountBTN.FlatAppearance.BorderSize = 0;
             Create_New_AccountBTN.FlatStyle = FlatStyle.Flat;
             Create_New_AccountBTN.Font = new Font("Segoe UI Semibold", 10.5F);
             Create_New_AccountBTN.ForeColor = Color.White;
-            Create_New_AccountBTN.Location = new Point(42, 318);
+            Create_New_AccountBTN.Location = new Point(42, 322);
             Create_New_AccountBTN.Margin = new Padding(3, 2, 3, 2);
             Create_New_AccountBTN.Name = "Create_New_AccountBTN";
             Create_New_AccountBTN.Size = new Size(289, 32);
             Create_New_AccountBTN.TabIndex = 11;
-            Create_New_AccountBTN.Text = "Register";
+            Create_New_AccountBTN.Text = "Create new account";
             Create_New_AccountBTN.UseVisualStyleBackColor = false;
             Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
             // 
@@ -187,23 +186,6 @@
             btnSignIn.Text = "Sign in";
             btnSignIn.UseVisualStyleBackColor = false;
             btnSignIn.Click += btnSignIn_Click;
-            // 
-            // Create_New_AccountBTN
-            // 
-            Create_New_AccountBTN.BackColor = Color.FromArgb(148, 163, 184);
-            Create_New_AccountBTN.Cursor = Cursors.Hand;
-            Create_New_AccountBTN.FlatAppearance.BorderSize = 0;
-            Create_New_AccountBTN.FlatStyle = FlatStyle.Flat;
-            Create_New_AccountBTN.Font = new Font("Segoe UI Semibold", 10.5F);
-            Create_New_AccountBTN.ForeColor = Color.White;
-            Create_New_AccountBTN.Location = new Point(42, 322);
-            Create_New_AccountBTN.Margin = new Padding(3, 2, 3, 2);
-            Create_New_AccountBTN.Name = "Create_New_AccountBTN";
-            Create_New_AccountBTN.Size = new Size(289, 32);
-            Create_New_AccountBTN.TabIndex = 11;
-            Create_New_AccountBTN.Text = "Create new account";
-            Create_New_AccountBTN.UseVisualStyleBackColor = false;
-            Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
             // 
             // lblHelper
             // 

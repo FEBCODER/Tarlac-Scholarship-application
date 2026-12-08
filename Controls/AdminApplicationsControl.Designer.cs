@@ -67,7 +67,7 @@
             pnlFilter.Location = new Point(0, 34);
             pnlFilter.Margin = new Padding(3, 2, 3, 2);
             pnlFilter.Name = "pnlFilter";
-            pnlFilter.Size = new Size(700, 30);
+            pnlFilter.Size = new Size(1144, 30);
             pnlFilter.TabIndex = 2;
             // 
             // lblShow
@@ -101,7 +101,7 @@
             btnNew.FlatStyle = FlatStyle.Flat;
             btnNew.Font = new Font("Segoe UI Semibold", 9.25F);
             btnNew.ForeColor = Color.White;
-            btnNew.Location = new Point(568, 3);
+            btnNew.Location = new Point(1012, 3);
             btnNew.Margin = new Padding(3, 2, 3, 2);
             btnNew.Name = "btnNew";
             btnNew.Size = new Size(124, 24);
@@ -125,7 +125,7 @@
             pnlMain.Padding = new Padding(7, 3, 7, 6);
             pnlMain.RowCount = 1;
             pnlMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            pnlMain.Size = new Size(700, 356);
+            pnlMain.Size = new Size(1144, 598);
             pnlMain.TabIndex = 1;
             // 
             // pnlGridHost
@@ -136,7 +136,7 @@
             pnlGridHost.Margin = new Padding(3, 2, 3, 2);
             pnlGridHost.Name = "pnlGridHost";
             pnlGridHost.Padding = new Padding(1);
-            pnlGridHost.Size = new Size(419, 343);
+            pnlGridHost.Size = new Size(694, 585);
             pnlGridHost.TabIndex = 1;
             // 
             // grid
@@ -154,7 +154,7 @@
             grid.ReadOnly = true;
             grid.RowHeadersVisible = false;
             grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            grid.Size = new Size(417, 341);
+            grid.Size = new Size(692, 583);
             grid.TabIndex = 0;
             grid.DataBindingComplete += grid_DataBindingComplete;
             grid.SelectionChanged += grid_SelectionChanged;
@@ -175,11 +175,11 @@
             grpDecision.Dock = DockStyle.Fill;
             grpDecision.Font = new Font("Segoe UI Semibold", 11F);
             grpDecision.ForeColor = Color.FromArgb(24, 41, 74);
-            grpDecision.Location = new Point(435, 5);
+            grpDecision.Location = new Point(710, 5);
             grpDecision.Margin = new Padding(3, 2, 3, 2);
             grpDecision.Name = "grpDecision";
             grpDecision.Padding = new Padding(9, 8, 9, 8);
-            grpDecision.Size = new Size(255, 343);
+            grpDecision.Size = new Size(424, 585);
             grpDecision.TabIndex = 1;
             grpDecision.TabStop = false;
             grpDecision.Text = "Record decision";
@@ -189,10 +189,10 @@
             lstHistory.BorderStyle = BorderStyle.None;
             lstHistory.Dock = DockStyle.Fill;
             lstHistory.IntegralHeight = false;
-            lstHistory.Location = new Point(9, 478);
+            lstHistory.Location = new Point(9, 382);
             lstHistory.Margin = new Padding(3, 2, 3, 2);
             lstHistory.Name = "lstHistory";
-            lstHistory.Size = new Size(237, 0);
+            lstHistory.Size = new Size(406, 195);
             lstHistory.TabIndex = 0;
             // 
             // lblActivity
@@ -200,20 +200,20 @@
             lblActivity.Dock = DockStyle.Top;
             lblActivity.Font = new Font("Segoe UI", 9F);
             lblActivity.ForeColor = Color.FromArgb(105, 115, 130);
-            lblActivity.Location = new Point(9, 458);
+            lblActivity.Location = new Point(9, 362);
             lblActivity.Name = "lblActivity";
             lblActivity.Padding = new Padding(0, 3, 0, 2);
-            lblActivity.Size = new Size(237, 20);
+            lblActivity.Size = new Size(406, 20);
             lblActivity.TabIndex = 0;
             lblActivity.Text = "Activity log";
             // 
             // pnlSpacerD
             // 
             pnlSpacerD.Dock = DockStyle.Top;
-            pnlSpacerD.Location = new Point(9, 450);
+            pnlSpacerD.Location = new Point(9, 354);
             pnlSpacerD.Margin = new Padding(3, 2, 3, 2);
             pnlSpacerD.Name = "pnlSpacerD";
-            pnlSpacerD.Size = new Size(237, 8);
+            pnlSpacerD.Size = new Size(406, 8);
             pnlSpacerD.TabIndex = 0;
             // 
             // btnReject
@@ -224,10 +224,10 @@
             btnReject.FlatAppearance.BorderSize = 0;
             btnReject.FlatStyle = FlatStyle.Flat;
             btnReject.ForeColor = Color.White;
-            btnReject.Location = new Point(9, 422);
+            btnReject.Location = new Point(9, 326);
             btnReject.Margin = new Padding(3, 2, 3, 2);
             btnReject.Name = "btnReject";
-            btnReject.Size = new Size(237, 28);
+            btnReject.Size = new Size(406, 28);
             btnReject.TabIndex = 3;
             btnReject.Text = "Reject";
             btnReject.UseVisualStyleBackColor = false;
@@ -241,10 +241,10 @@
             btnUnderReview.FlatAppearance.BorderSize = 0;
             btnUnderReview.FlatStyle = FlatStyle.Flat;
             btnUnderReview.ForeColor = Color.White;
-            btnUnderReview.Location = new Point(9, 396);
+            btnUnderReview.Location = new Point(9, 300);
             btnUnderReview.Margin = new Padding(3, 2, 3, 2);
             btnUnderReview.Name = "btnUnderReview";
-            btnUnderReview.Size = new Size(237, 26);
+            btnUnderReview.Size = new Size(406, 26);
             btnUnderReview.TabIndex = 2;
             btnUnderReview.Text = "Mark as Under Review";
             btnUnderReview.UseVisualStyleBackColor = false;
@@ -258,10 +258,10 @@
             btnApprove.FlatAppearance.BorderSize = 0;
             btnApprove.FlatStyle = FlatStyle.Flat;
             btnApprove.ForeColor = Color.White;
-            btnApprove.Location = new Point(9, 368);
+            btnApprove.Location = new Point(9, 272);
             btnApprove.Margin = new Padding(3, 2, 3, 2);
             btnApprove.Name = "btnApprove";
-            btnApprove.Size = new Size(237, 28);
+            btnApprove.Size = new Size(406, 28);
             btnApprove.TabIndex = 1;
             btnApprove.Text = "Approve";
             btnApprove.UseVisualStyleBackColor = false;
@@ -270,39 +270,40 @@
             // pnlSpacerC
             // 
             pnlSpacerC.Dock = DockStyle.Top;
-            pnlSpacerC.Location = new Point(9, 362);
+            pnlSpacerC.Location = new Point(9, 266);
             pnlSpacerC.Margin = new Padding(3, 2, 3, 2);
             pnlSpacerC.Name = "pnlSpacerC";
-            pnlSpacerC.Size = new Size(237, 6);
+            pnlSpacerC.Size = new Size(406, 6);
             pnlSpacerC.TabIndex = 0;
             // 
             // txtRemarks
             // 
             txtRemarks.Dock = DockStyle.Top;
-            txtRemarks.Location = new Point(9, 312);
+            txtRemarks.Location = new Point(9, 216);
             txtRemarks.Margin = new Padding(3, 2, 3, 2);
             txtRemarks.Multiline = true;
             txtRemarks.Name = "txtRemarks";
-            txtRemarks.Size = new Size(237, 50);
+            txtRemarks.Size = new Size(406, 50);
             txtRemarks.TabIndex = 0;
             // 
             // pnlSpacerB
             // 
             pnlSpacerB.Dock = DockStyle.Top;
-            pnlSpacerB.Location = new Point(9, 306);
+            pnlSpacerB.Location = new Point(9, 210);
             pnlSpacerB.Margin = new Padding(3, 2, 3, 2);
             pnlSpacerB.Name = "pnlSpacerB";
-            pnlSpacerB.Size = new Size(237, 6);
+            pnlSpacerB.Size = new Size(406, 6);
             pnlSpacerB.TabIndex = 0;
             // 
             // lblDetail
             // 
+            lblDetail.AutoSize = true;
             lblDetail.Dock = DockStyle.Top;
             lblDetail.Font = new Font("Segoe UI", 9.5F);
             lblDetail.ForeColor = Color.FromArgb(50, 55, 65);
-            lblDetail.Location = new Point(9, 178);
+            lblDetail.Location = new Point(9, 193);
             lblDetail.Name = "lblDetail";
-            lblDetail.Size = new Size(237, 128);
+            lblDetail.Size = new Size(131, 17);
             lblDetail.TabIndex = 0;
             lblDetail.Text = "Select an application.";
             // 
@@ -313,7 +314,7 @@
             picAppPhoto.Dock = DockStyle.Top;
             picAppPhoto.Location = new Point(9, 28);
             picAppPhoto.Name = "picAppPhoto";
-            picAppPhoto.Size = new Size(237, 150);
+            picAppPhoto.Size = new Size(406, 165);
             picAppPhoto.SizeMode = PictureBoxSizeMode.Zoom;
             picAppPhoto.TabIndex = 0;
             picAppPhoto.TabStop = false;
@@ -329,7 +330,7 @@
             Controls.Add(lblHeading);
             Margin = new Padding(3, 2, 3, 2);
             Name = "AdminApplicationsControl";
-            Size = new Size(700, 420);
+            Size = new Size(1144, 662);
             pnlFilter.ResumeLayout(false);
             pnlFilter.PerformLayout();
             pnlMain.ResumeLayout(false);

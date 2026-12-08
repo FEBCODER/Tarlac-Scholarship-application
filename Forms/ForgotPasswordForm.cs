@@ -10,8 +10,6 @@ namespace scholarship_Application.Forms
 {
     public partial class ForgotPasswordForm : Form
     {
-        private string _verificationCode = "";
-        private DateTime _codeExpiry = DateTime.MinValue;
 
         public ForgotPasswordForm()
         {

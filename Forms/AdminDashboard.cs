@@ -1,3 +1,4 @@
+
 using scholarship_Application.Controls;
 
 namespace scholarship_Application.Forms
@@ -9,8 +10,14 @@ namespace scholarship_Application.Forms
         public AdminDashboard(LoginForm login)
         {
             InitializeComponent();
+
             _login = login;
-            RegisterNav(btnDashboard, btnApplications);
+
+            RegisterNav(
+                btnDashboard,
+                btnApplications,
+                btnCreateAdmin
+            );
 
             lblUserChip.Text = "Signed in as\nadmin";
         }
@@ -28,6 +35,14 @@ namespace scholarship_Application.Forms
         private void btnApplications_Click(object sender, EventArgs e)
         {
             Activate(btnApplications, new AdminApplicationsControl());
+        }
+
+        private void btnCreateAdmin_Click(object sender, EventArgs e)
+        {
+            using (AdminRegisterForm form = new AdminRegisterForm())
+            {
+                form.ShowDialog(this);
+            }
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

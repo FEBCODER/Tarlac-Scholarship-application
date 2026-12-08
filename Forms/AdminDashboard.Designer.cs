@@ -1,4 +1,5 @@
-﻿namespace scholarship_Application.Forms
+﻿
+namespace scholarship_Application.Forms
 {
     partial class AdminDashboard
     {
@@ -13,7 +14,6 @@
             base.Dispose(disposing);
         }
 
-
         private void InitializeComponent()
         {
             this.sidebar = new System.Windows.Forms.TableLayoutPanel();
@@ -21,10 +21,12 @@
             this.lblUserChip = new System.Windows.Forms.Label();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.btnApplications = new System.Windows.Forms.Button();
+            this.btnCreateAdmin = new System.Windows.Forms.Button();
             this.pnlFiller = new System.Windows.Forms.Panel();
             this.btnLogout = new System.Windows.Forms.Button();
             this.sidebar.SuspendLayout();
             this.SuspendLayout();
+
             this.lblHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblHeader.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
             this.lblHeader.ForeColor = System.Drawing.Color.White;
@@ -34,6 +36,7 @@
             this.lblHeader.Size = new System.Drawing.Size(223, 54);
             this.lblHeader.TabIndex = 0;
             this.lblHeader.Text = "Tarlac City Scholarship Office";
+
             this.lblUserChip.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblUserChip.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblUserChip.ForeColor = System.Drawing.Color.FromArgb(150, 170, 200);
@@ -43,6 +46,7 @@
             this.lblUserChip.Size = new System.Drawing.Size(223, 28);
             this.lblUserChip.TabIndex = 1;
             this.lblUserChip.Text = "";
+
             this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(24, 41, 74);
             this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -59,6 +63,7 @@
             this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.UseVisualStyleBackColor = false;
             this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
+
             this.btnApplications.BackColor = System.Drawing.Color.FromArgb(24, 41, 74);
             this.btnApplications.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnApplications.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -75,12 +80,31 @@
             this.btnApplications.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnApplications.UseVisualStyleBackColor = false;
             this.btnApplications.Click += new System.EventHandler(this.btnApplications_Click);
+
+            // btnCreateAdmin
+            this.btnCreateAdmin.BackColor = System.Drawing.Color.FromArgb(24, 41, 74);
+            this.btnCreateAdmin.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCreateAdmin.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnCreateAdmin.FlatAppearance.BorderSize = 0;
+            this.btnCreateAdmin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(40, 63, 108);
+            this.btnCreateAdmin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCreateAdmin.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.btnCreateAdmin.ForeColor = System.Drawing.Color.White;
+            this.btnCreateAdmin.Name = "btnCreateAdmin";
+            this.btnCreateAdmin.Size = new System.Drawing.Size(223, 46);
+            this.btnCreateAdmin.TabIndex = 4;
+            this.btnCreateAdmin.Text = "   Create Admin Account";
+            this.btnCreateAdmin.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCreateAdmin.UseVisualStyleBackColor = false;
+            this.btnCreateAdmin.Click += new System.EventHandler(this.btnCreateAdmin_Click);
+
             this.pnlFiller.BackColor = System.Drawing.Color.FromArgb(24, 41, 74);
             this.pnlFiller.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlFiller.Location = new System.Drawing.Point(1, 183);
             this.pnlFiller.Name = "pnlFiller";
             this.pnlFiller.Size = new System.Drawing.Size(223, 410);
             this.pnlFiller.TabIndex = 4;
+
             this.btnLogout.BackColor = System.Drawing.Color.FromArgb(52, 58, 64);
             this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLogout.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -97,6 +121,7 @@
             this.btnLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+
             this.sidebar.BackColor = System.Drawing.Color.FromArgb(24, 41, 74);
             this.sidebar.ColumnCount = 1;
             this.sidebar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 225F));
@@ -104,20 +129,25 @@
             this.sidebar.Controls.Add(this.lblUserChip, 0, 1);
             this.sidebar.Controls.Add(this.btnDashboard, 0, 2);
             this.sidebar.Controls.Add(this.btnApplications, 0, 3);
-            this.sidebar.Controls.Add(this.pnlFiller, 0, 4);
-            this.sidebar.Controls.Add(this.btnLogout, 0, 5);
+            this.sidebar.Controls.Add(this.btnCreateAdmin, 0, 4);
+            this.sidebar.Controls.Add(this.pnlFiller, 0, 5);
+            this.sidebar.Controls.Add(this.btnLogout, 0, 6);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 0);
             this.sidebar.Name = "sidebar";
-            this.sidebar.RowCount = 6;
+            this.sidebar.RowCount = 7;
+
             this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60));
             this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38));
             this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46));
             this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46));
+            this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46));
             this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100));
             this.sidebar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46));
+
             this.sidebar.Size = new System.Drawing.Size(225, 660);
             this.sidebar.TabIndex = 1;
+
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(24, 41, 74);
@@ -128,18 +158,18 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Tarlac City Scholarship Office - Admin";
             this.Load += new System.EventHandler(this.AdminDashboard_Load);
+
             this.sidebar.ResumeLayout(false);
             this.ResumeLayout(false);
         }
-
 
         private System.Windows.Forms.TableLayoutPanel sidebar;
         private System.Windows.Forms.Label lblHeader;
         private System.Windows.Forms.Label lblUserChip;
         private System.Windows.Forms.Button btnDashboard;
         private System.Windows.Forms.Button btnApplications;
+        private System.Windows.Forms.Button btnCreateAdmin;
         private System.Windows.Forms.Panel pnlFiller;
         private System.Windows.Forms.Button btnLogout;
     }
 }
-

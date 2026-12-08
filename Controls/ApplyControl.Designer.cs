@@ -34,6 +34,7 @@
             cboProgram = new ComboBox();
             lblRule = new Label();
             lblHint = new Label();
+            lblSchool = new Label();
             lblGwa = new Label();
             nudGwa = new NumericUpDown();
             lblIncome = new Label();
@@ -48,6 +49,7 @@
             grpMine = new GroupBox();
             lstMine = new ListBox();
             ofdPhoto = new OpenFileDialog();
+            cboSchool = new ComboBox();
             pnlCenter.SuspendLayout();
             grpDetails.SuspendLayout();
             pnlForm.SuspendLayout();
@@ -85,7 +87,7 @@
             pnlCenter.Padding = new Padding(7, 3, 7, 6);
             pnlCenter.RowCount = 1;
             pnlCenter.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            pnlCenter.Size = new Size(916, 386);
+            pnlCenter.Size = new Size(916, 438);
             pnlCenter.TabIndex = 1;
             // 
             // grpDetails
@@ -98,13 +100,14 @@
             grpDetails.Margin = new Padding(3, 2, 3, 2);
             grpDetails.Name = "grpDetails";
             grpDetails.Padding = new Padding(9, 8, 9, 8);
-            grpDetails.Size = new Size(553, 373);
+            grpDetails.Size = new Size(553, 425);
             grpDetails.TabIndex = 1;
             grpDetails.TabStop = false;
             grpDetails.Text = "Application details";
             // 
             // pnlForm
             // 
+            pnlForm.Controls.Add(cboSchool);
             pnlForm.Controls.Add(lblName);
             pnlForm.Controls.Add(txtFullName);
             pnlForm.Controls.Add(lblStudentNumber);
@@ -116,7 +119,6 @@
             pnlForm.Controls.Add(lblRule);
             pnlForm.Controls.Add(lblHint);
             pnlForm.Controls.Add(lblSchool);
-            pnlForm.Controls.Add(cboSchool);
             pnlForm.Controls.Add(lblGwa);
             pnlForm.Controls.Add(nudGwa);
             pnlForm.Controls.Add(lblIncome);
@@ -132,7 +134,7 @@
             pnlForm.Location = new Point(9, 28);
             pnlForm.Margin = new Padding(3, 2, 3, 2);
             pnlForm.Name = "pnlForm";
-            pnlForm.Size = new Size(535, 337);
+            pnlForm.Size = new Size(535, 389);
             pnlForm.TabIndex = 0;
             // 
             // lblName
@@ -205,59 +207,18 @@
             // 
             cboProgram.DropDownStyle = ComboBoxStyle.DropDownList;
             cboProgram.FormattingEnabled = true;
-            cboProgram.Location = new Point(18, 150);
+            cboProgram.Location = new Point(18, 156);
             cboProgram.Margin = new Padding(3, 2, 3, 2);
             cboProgram.Name = "cboProgram";
             cboProgram.Size = new Size(263, 28);
             cboProgram.TabIndex = 7;
             cboProgram.SelectedIndexChanged += cboProgram_SelectedIndexChanged;
             // 
-            // lblSchool
-            // 
-            lblSchool = new Label();
-            lblSchool.AutoSize = true;
-            lblSchool.ForeColor = Color.FromArgb(105, 115, 130);
-            lblSchool.Location = new Point(18, 210);
-            lblSchool.Name = "lblSchool";
-            lblSchool.Size = new Size(49, 20);
-            lblSchool.TabIndex = 8;
-            lblSchool.Text = "School";
-            // 
-            // cboSchool
-            // 
-            cboSchool.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboSchool.FormattingEnabled = true;
-            cboSchool.Location = new Point(18, 193);
-            cboSchool.Margin = new Padding(3, 2, 3, 2);
-            cboSchool.Name = "cboSchool";
-            cboSchool.Size = new Size(263, 28);
-            cboSchool.TabIndex = 9;
-            // 
-            // lblSchool
-            // 
-            lblSchool.AutoSize = true;
-            lblSchool.ForeColor = Color.FromArgb(105, 115, 130);
-            lblSchool.Location = new Point(18, 210);
-            lblSchool.Name = "lblSchool";
-            lblSchool.Size = new Size(49, 20);
-            lblSchool.TabIndex = 8;
-            lblSchool.Text = "School";
-            // 
-            // cboSchool
-            // 
-            cboSchool.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboSchool.FormattingEnabled = true;
-            cboSchool.Location = new Point(18, 193);
-            cboSchool.Margin = new Padding(3, 2, 3, 2);
-            cboSchool.Name = "cboSchool";
-            cboSchool.Size = new Size(263, 28);
-            cboSchool.TabIndex = 9;
-            // 
             // lblRule
             // 
             lblRule.AutoSize = true;
             lblRule.ForeColor = Color.FromArgb(105, 115, 130);
-            lblRule.Location = new Point(18, 177);
+            lblRule.Location = new Point(20, 238);
             lblRule.Name = "lblRule";
             lblRule.Size = new Size(103, 20);
             lblRule.TabIndex = 8;
@@ -266,17 +227,27 @@
             // lblHint
             // 
             lblHint.ForeColor = Color.FromArgb(105, 115, 130);
-            lblHint.Location = new Point(18, 194);
+            lblHint.Location = new Point(20, 258);
             lblHint.Name = "lblHint";
-            lblHint.Size = new Size(306, 36);
+            lblHint.Size = new Size(306, 19);
             lblHint.TabIndex = 9;
             lblHint.Text = "Select a scholarship program to see its eligibility rule.";
+            // 
+            // lblSchool
+            // 
+            lblSchool.AutoSize = true;
+            lblSchool.ForeColor = Color.FromArgb(105, 115, 130);
+            lblSchool.Location = new Point(18, 184);
+            lblSchool.Name = "lblSchool";
+            lblSchool.Size = new Size(55, 20);
+            lblSchool.TabIndex = 8;
+            lblSchool.Text = "School";
             // 
             // lblGwa
             // 
             lblGwa.AutoSize = true;
             lblGwa.ForeColor = Color.FromArgb(105, 115, 130);
-            lblGwa.Location = new Point(12, 230);
+            lblGwa.Location = new Point(18, 277);
             lblGwa.Name = "lblGwa";
             lblGwa.Size = new Size(111, 20);
             lblGwa.TabIndex = 10;
@@ -286,7 +257,7 @@
             // 
             nudGwa.DecimalPlaces = 2;
             nudGwa.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            nudGwa.Location = new Point(18, 252);
+            nudGwa.Location = new Point(18, 299);
             nudGwa.Margin = new Padding(3, 2, 3, 2);
             nudGwa.Maximum = new decimal(new int[] { 4, 0, 0, 0 });
             nudGwa.Name = "nudGwa";
@@ -297,7 +268,7 @@
             // 
             lblIncome.AutoSize = true;
             lblIncome.ForeColor = Color.FromArgb(105, 115, 130);
-            lblIncome.Location = new Point(153, 230);
+            lblIncome.Location = new Point(153, 277);
             lblIncome.Name = "lblIncome";
             lblIncome.Size = new Size(165, 20);
             lblIncome.TabIndex = 11;
@@ -306,7 +277,7 @@
             // nudIncome
             // 
             nudIncome.Increment = new decimal(new int[] { 10000, 0, 0, 0 });
-            nudIncome.Location = new Point(153, 252);
+            nudIncome.Location = new Point(153, 299);
             nudIncome.Margin = new Padding(3, 2, 3, 2);
             nudIncome.Maximum = new decimal(new int[] { -559939584, 902409669, 54, 0 });
             nudIncome.Name = "nudIncome";
@@ -318,7 +289,7 @@
             // 
             lblPeso.AutoSize = true;
             lblPeso.ForeColor = Color.FromArgb(105, 115, 130);
-            lblPeso.Location = new Point(296, 255);
+            lblPeso.Location = new Point(296, 302);
             lblPeso.Name = "lblPeso";
             lblPeso.Size = new Size(38, 20);
             lblPeso.TabIndex = 14;
@@ -331,7 +302,7 @@
             btnSubmit.FlatAppearance.BorderSize = 0;
             btnSubmit.FlatStyle = FlatStyle.Flat;
             btnSubmit.ForeColor = Color.White;
-            btnSubmit.Location = new Point(18, 282);
+            btnSubmit.Location = new Point(18, 329);
             btnSubmit.Margin = new Padding(3, 2, 3, 2);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.Size = new Size(144, 28);
@@ -347,7 +318,7 @@
             btnClear.FlatAppearance.BorderSize = 0;
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.ForeColor = Color.FromArgb(50, 55, 65);
-            btnClear.Location = new Point(172, 282);
+            btnClear.Location = new Point(172, 329);
             btnClear.Margin = new Padding(3, 2, 3, 2);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(79, 28);
@@ -361,7 +332,7 @@
             lblNote.AutoSize = true;
             lblNote.Font = new Font("Segoe UI", 8.5F, FontStyle.Italic);
             lblNote.ForeColor = Color.FromArgb(105, 115, 130);
-            lblNote.Location = new Point(18, 318);
+            lblNote.Location = new Point(18, 365);
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(393, 15);
             lblNote.TabIndex = 17;
@@ -413,7 +384,7 @@
             grpMine.Margin = new Padding(3, 2, 3, 2);
             grpMine.Name = "grpMine";
             grpMine.Padding = new Padding(9, 8, 9, 8);
-            grpMine.Size = new Size(337, 373);
+            grpMine.Size = new Size(337, 425);
             grpMine.TabIndex = 2;
             grpMine.TabStop = false;
             grpMine.Text = "My submissions this session";
@@ -427,13 +398,23 @@
             lstMine.Margin = new Padding(3, 2, 3, 2);
             lstMine.Name = "lstMine";
             lstMine.SelectionMode = SelectionMode.None;
-            lstMine.Size = new Size(319, 337);
+            lstMine.Size = new Size(319, 389);
             lstMine.TabIndex = 0;
             // 
             // ofdPhoto
             // 
             ofdPhoto.Filter = "Image files (*.jpg, *.png, *.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
             ofdPhoto.Title = "Choose 2x2 picture";
+            // 
+            // cboSchool
+            // 
+            cboSchool.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSchool.FormattingEnabled = true;
+            cboSchool.Location = new Point(18, 206);
+            cboSchool.Margin = new Padding(3, 2, 3, 2);
+            cboSchool.Name = "cboSchool";
+            cboSchool.Size = new Size(263, 28);
+            cboSchool.TabIndex = 21;
             // 
             // ApplyControl
             // 
@@ -444,7 +425,7 @@
             Controls.Add(lblHeading);
             Margin = new Padding(3, 2, 3, 2);
             Name = "ApplyControl";
-            Size = new Size(916, 420);
+            Size = new Size(916, 472);
             pnlCenter.ResumeLayout(false);
             grpDetails.ResumeLayout(false);
             pnlForm.ResumeLayout(false);
@@ -473,9 +454,9 @@
         private System.Windows.Forms.Label lblRule;
         private System.Windows.Forms.Label lblHint;
         private System.Windows.Forms.ComboBox cboSchool;
-        private System.Windows.Forms.Label lblSchool;
-        private System.Windows.Forms.Label lblGwa;
         private System.Windows.Forms.NumericUpDown nudGwa;
+        private System.Windows.Forms.Label lblGwa;
+        private System.Windows.Forms.Label lblSchool;
         private System.Windows.Forms.Label lblIncome;
         private System.Windows.Forms.NumericUpDown nudIncome;
         private System.Windows.Forms.Label lblPeso;

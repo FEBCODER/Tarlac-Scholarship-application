@@ -153,7 +153,7 @@ public static class AppRepository
         // Simply save the user - accept any email (no duplicate check on email local-part)
         // The @ domain is stored as-is; only username is checked for existence
         (string salt, string hash) = PasswordHasher.Hash(password);
-
+         
         using SqlCommand cmd = new(@"
             INSERT INTO dbo.Users (Username, PasswordHash, Salt, FullName, Email, StudentNumber, IsAdmin)
             VALUES (@u, @p, @s, @f, @e, @sn, @ia)", connection);

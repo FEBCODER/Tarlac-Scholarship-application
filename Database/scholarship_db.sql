@@ -22,6 +22,7 @@ BEGIN
         Salt          nvarchar(128) NOT NULL,
         FullName      nvarchar(120) NOT NULL,
         StudentNumber nvarchar(20)  NULL,
+        Email         nvarchar(160) NOT NULL,
         IsAdmin       bit NOT NULL DEFAULT 0
     );
 END;
@@ -51,12 +52,12 @@ GO
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Username = N'admin')
 BEGIN
-    INSERT INTO dbo.Users (Username, PasswordHash, Salt, FullName, StudentNumber, IsAdmin)
+    INSERT INTO dbo.Users (Username, PasswordHash, Salt, FullName, Email, StudentNumber, IsAdmin)
     VALUES
         (N'admin', N'OAi6INikwdHG8Q96UPyyaDz6EGbSUY4dhO2He3hHXpY=',
-         N'VGFybGFjU2VlZFNhbHQwMQ==', N'City Scholarship Office Admin', NULL, 1),
+         N'VGFybGFjU2VlZFNhbHQwMQ==', N'City Scholarship Office Admin', N'admin@tarlac.gov.ph', NULL, 1),
         (N'ana',   N'vz46/xAEX8dKrgUfiLPqIFB91OwED8x4M0WS3/ZT9Ws=',
-         N'VGFybGFjU2VlZFNhbHQwMQ==', N'Ana Marisol Reyes', N'2023-0001', 0);
+         N'VGFybGFjU2VlZFNhbHQwMQ==', N'Ana Marisol Reyes', N'ana.reyes@tarlac.gov.ph', N'2023-0001', 0);
 END;
 GO
 

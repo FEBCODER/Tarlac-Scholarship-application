@@ -17,7 +17,6 @@
         private void InitializeComponent()
         {
             pnlMain = new Panel();
-            Create_New_AccountBTN = new Button();
             lblBrand = new Label();
             lblTitle = new Label();
             lblSubtitle = new Label();
@@ -28,10 +27,12 @@
             chkShow = new CheckBox();
             lblError = new Label();
             btnSignIn = new Button();
+            Create_New_AccountBTN = new Button();
             lblHelper = new Label();
             pnlBanner = new Panel();
             lblBannerTitle = new Label();
             lblBannerQuote = new Label();
+            forgetpasswordBTN = new Button();
             pnlMain.SuspendLayout();
             pnlBanner.SuspendLayout();
             SuspendLayout();
@@ -39,6 +40,7 @@
             // pnlMain
             // 
             pnlMain.BackColor = Color.White;
+            pnlMain.Controls.Add(forgetpasswordBTN);
             pnlMain.Controls.Add(lblBrand);
             pnlMain.Controls.Add(lblTitle);
             pnlMain.Controls.Add(lblSubtitle);
@@ -57,23 +59,6 @@
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(482, 420);
             pnlMain.TabIndex = 1;
-            // 
-            // Create_New_AccountBTN
-            // 
-            Create_New_AccountBTN.BackColor = Color.FromArgb(148, 163, 184);
-            Create_New_AccountBTN.Cursor = Cursors.Hand;
-            Create_New_AccountBTN.FlatAppearance.BorderSize = 0;
-            Create_New_AccountBTN.FlatStyle = FlatStyle.Flat;
-            Create_New_AccountBTN.Font = new Font("Segoe UI Semibold", 10.5F);
-            Create_New_AccountBTN.ForeColor = Color.White;
-            Create_New_AccountBTN.Location = new Point(42, 322);
-            Create_New_AccountBTN.Margin = new Padding(3, 2, 3, 2);
-            Create_New_AccountBTN.Name = "Create_New_AccountBTN";
-            Create_New_AccountBTN.Size = new Size(289, 32);
-            Create_New_AccountBTN.TabIndex = 11;
-            Create_New_AccountBTN.Text = "Create new account";
-            Create_New_AccountBTN.UseVisualStyleBackColor = false;
-            Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
             // 
             // lblBrand
             // 
@@ -187,6 +172,23 @@
             btnSignIn.UseVisualStyleBackColor = false;
             btnSignIn.Click += btnSignIn_Click;
             // 
+            // Create_New_AccountBTN
+            // 
+            Create_New_AccountBTN.BackColor = Color.FromArgb(148, 163, 184);
+            Create_New_AccountBTN.Cursor = Cursors.Hand;
+            Create_New_AccountBTN.FlatAppearance.BorderSize = 0;
+            Create_New_AccountBTN.FlatStyle = FlatStyle.Flat;
+            Create_New_AccountBTN.Font = new Font("Segoe UI Semibold", 10.5F);
+            Create_New_AccountBTN.ForeColor = Color.White;
+            Create_New_AccountBTN.Location = new Point(42, 318);
+            Create_New_AccountBTN.Margin = new Padding(3, 2, 3, 2);
+            Create_New_AccountBTN.Name = "Create_New_AccountBTN";
+            Create_New_AccountBTN.Size = new Size(289, 32);
+            Create_New_AccountBTN.TabIndex = 11;
+            Create_New_AccountBTN.Text = "Create new account";
+            Create_New_AccountBTN.UseVisualStyleBackColor = false;
+            Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
+            // 
             // lblHelper
             // 
             lblHelper.Location = new Point(0, 0);
@@ -225,6 +227,22 @@
             lblBannerQuote.Size = new Size(192, 56);
             lblBannerQuote.TabIndex = 1;
             lblBannerQuote.Text = "Every Tarlaceno student deserves a chance to finish school.";
+            // 
+            // forgetpasswordBTN
+            // 
+            forgetpasswordBTN.BackColor = Color.FromArgb(192, 0, 0);
+            forgetpasswordBTN.Cursor = Cursors.Hand;
+            forgetpasswordBTN.FlatAppearance.BorderSize = 0;
+            forgetpasswordBTN.FlatStyle = FlatStyle.Flat;
+            forgetpasswordBTN.Font = new Font("Segoe UI Semibold", 10.5F);
+            forgetpasswordBTN.ForeColor = Color.White;
+            forgetpasswordBTN.Location = new Point(42, 354);
+            forgetpasswordBTN.Margin = new Padding(3, 2, 3, 2);
+            forgetpasswordBTN.Name = "forgetpasswordBTN";
+            forgetpasswordBTN.Size = new Size(289, 32);
+            forgetpasswordBTN.TabIndex = 12;
+            forgetpasswordBTN.Text = "Forget Password";
+            forgetpasswordBTN.UseVisualStyleBackColor = false;
             // 
             // LoginForm
             // 
@@ -265,5 +283,6 @@
         private System.Windows.Forms.Label lblBannerTitle;
         private System.Windows.Forms.Label lblBannerQuote;
         private Button Create_New_AccountBTN;
+        private Button forgetpasswordBTN;
     }
 }

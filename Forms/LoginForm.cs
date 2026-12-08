@@ -80,7 +80,7 @@ public partial class LoginForm : Form
         lblError.Text = "";
     }
 
-    private void ForgetPasswordBTN_Click(object sender, EventArgs e)
+    private void forgetpasswordBTN_Click(object sender, EventArgs e)
     {
         // Show forgot password - ask for username or email
         string input = Microsoft.VisualBasic.Interaction.InputBox(

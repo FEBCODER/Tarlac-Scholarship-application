@@ -14,9 +14,25 @@ namespace scholarship_Application.Controls
 
             cboSchool.Items.AddRange(new object[] {
                 "Tarlac State University",
-                "Tarlac City National High School",
-                "Holy Cross College of Tarlac",
-                "Rizal Memorial Colleges"
+                "Tarlac Provincial College",
+                "Tarlac National High School",
+                "Sto. Cristo Integrated School",
+                "Maliwalo National High School",
+                "Tibag High School",
+                "Central Azucarera de Tarlac National High School",
+                "San Manuel National High School",
+                "Alvindia-Aguso National High School",
+                "Amucao National High School",
+                "Bonifacia G. Soliman High School",
+                "San Juan De Mata High School",
+                "Matatalaib High School",
+                "Baras-Baras High School",
+                "Balibago Primero Integrated School",
+                "Burot Integrated School",
+                "Batang-Batang Integrated School",
+                "Sinait Integrated School",
+                "Armenia Integrated School"
+
             });
 
             txtFullName.Text = AppSession.FullName;

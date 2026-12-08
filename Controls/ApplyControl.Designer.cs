@@ -24,6 +24,7 @@
             pnlCenter = new TableLayoutPanel();
             grpDetails = new GroupBox();
             pnlForm = new Panel();
+            cboSchool = new ComboBox();
             lblName = new Label();
             txtFullName = new TextBox();
             lblStudentNumber = new Label();
@@ -49,7 +50,6 @@
             grpMine = new GroupBox();
             lstMine = new ListBox();
             ofdPhoto = new OpenFileDialog();
-            cboSchool = new ComboBox();
             pnlCenter.SuspendLayout();
             grpDetails.SuspendLayout();
             pnlForm.SuspendLayout();
@@ -136,6 +136,16 @@
             pnlForm.Name = "pnlForm";
             pnlForm.Size = new Size(535, 389);
             pnlForm.TabIndex = 0;
+            // 
+            // cboSchool
+            // 
+            cboSchool.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSchool.FormattingEnabled = true;
+            cboSchool.Location = new Point(18, 206);
+            cboSchool.Margin = new Padding(3, 2, 3, 2);
+            cboSchool.Name = "cboSchool";
+            cboSchool.Size = new Size(263, 28);
+            cboSchool.TabIndex = 21;
             // 
             // lblName
             // 
@@ -405,16 +415,6 @@
             // 
             ofdPhoto.Filter = "Image files (*.jpg, *.png, *.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
             ofdPhoto.Title = "Choose 2x2 picture";
-            // 
-            // cboSchool
-            // 
-            cboSchool.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboSchool.FormattingEnabled = true;
-            cboSchool.Location = new Point(18, 206);
-            cboSchool.Margin = new Padding(3, 2, 3, 2);
-            cboSchool.Name = "cboSchool";
-            cboSchool.Size = new Size(263, 28);
-            cboSchool.TabIndex = 21;
             // 
             // ApplyControl
             // 

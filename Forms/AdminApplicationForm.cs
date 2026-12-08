@@ -8,6 +8,7 @@ namespace scholarship_Application.Forms
         {
             InitializeComponent();
             cboProgram.SelectedIndex = 0;
+            cboSchool.SelectedIndex = 0;
             txtEmail.Focus();
         }
 
@@ -45,6 +46,7 @@ namespace scholarship_Application.Forms
                 Email = string.IsNullOrWhiteSpace(txtEmail.Text)
                     ? "not.provided@tarlac.gov.ph"
                     : txtEmail.Text.Trim(),
+                School = cboSchool.SelectedItem?.ToString() ?? "",
                 ScholarshipType = cboProgram.SelectedItem?.ToString() ?? "Merit",
                 Gpa = nudGwa.Value,
                 AnnualIncome = nudIncome.Value,

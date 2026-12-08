@@ -214,6 +214,7 @@
             // 
             // lblSchool
             // 
+            lblSchool = new Label();
             lblSchool.AutoSize = true;
             lblSchool.ForeColor = Color.FromArgb(105, 115, 130);
             lblSchool.Location = new Point(18, 210);

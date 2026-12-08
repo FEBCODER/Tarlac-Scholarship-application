@@ -46,22 +46,32 @@ namespace scholarship_Application.Forms
             string verificationCode = value.ToString("D6");
             DateTime codeExpiry = DateTime.Now.AddMinutes(5);
 
-            // Step 2: Ask for verification code
-            string enteredCode = Microsoft.VisualBasic.Interaction.InputBox(
-                "A verification code has been sent. Enter the 6-digit code:",
-                "Verify Code",
-                "",
-                -1, -1);
-
-            if (string.IsNullOrWhiteSpace(enteredCode))
+            // Step 2: Show the code in a MessageBox so user can copy it
+            string codeMessage = $"Your 6-digit verification code is:\n\n{verificationCode}\n\n" +
+                "You can copy this code and enter it below, or click OK to verify:";
+            if (MessageBox.Show(owner, codeMessage, "Verification Code", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.OK)
             {
-                MessageBox.Show(owner, "Verification cancelled.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return null;
+                // Step 3: Ask user to enter the code they copied
+                string enteredCode = Microsoft.VisualBasic.Interaction.InputBox(
+                    "Enter the 6-digit verification code you copied:",
+                    "Verify Code",
+                    "",
+                    -1, -1);
+
+                if (string.IsNullOrWhiteSpace(enteredCode))
+                {
+                    MessageBox.Show(owner, "Verification cancelled.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return null;
+                }
+
+                if (enteredCode != verificationCode)
+                {
+                    MessageBox.Show(owner, "Incorrect verification code.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return null;
+                }
             }
-
-            if (enteredCode != verificationCode)
+            else
             {
-                MessageBox.Show(owner, "Incorrect verification code.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
 

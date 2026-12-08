@@ -10,12 +10,12 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
-        // Try username, or match the part before '@' in the stored email
-        // This allows login with just the local-part (e.g. 'ana.reyes') when
-        // the full email is 'ana.reyes@tarlac.gov.ph' (any domain after @)
+        // Accept: full username, OR full email, OR local-part before '@' in email
+        // This allows login with any of: 'admin', 'ana.reyes@tarlac.gov.ph', or 'ana.reyes'
         using SqlCommand command = new(
             "SELECT Id, Username, PasswordHash, Salt, FullName, StudentNumber, IsAdmin " +
             "FROM dbo.Users WHERE Username = @Username " +
+            "   OR Email = @Username " +
             "   OR LEFT(Email, CHARINDEX('@', Email + '@') - 1) = @Username", connection);
         command.Parameters.AddWithValue("@Username", username.Trim());
 
@@ -68,13 +68,13 @@ public static class AppRepository
                 FullName = reader.GetString(2),
                 Email = reader.GetString(3),
                 ScholarshipType = reader.GetString(4),
-                Gpa = reader.GetDecimal(5),
-                AnnualIncome = reader.GetDecimal(6),
+                Gpa = decimal.Parse(reader.GetString(5)),
+                AnnualIncome = decimal.Parse(reader.GetString(6)),
                 Status = reader.GetString(7),
                 SubmittedAt = reader.GetDateTime(8),
                 Remarks = reader.IsDBNull(9) ? "" : reader.GetString(9),
                 IsRecommended = reader.GetBoolean(10),
-                RecommendedAward = reader.GetDecimal(11),
+                RecommendedAward = decimal.Parse(reader.GetString(11)),
                 RecommendationReason = reader.GetString(12),
                 Photo = ImageStore.ToImage(reader.IsDBNull(13) ? null : (byte[])reader[13]),
             });
@@ -141,7 +141,7 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
-        // Check if username already exists (username = local-part before @)
+        // Check if username already exists
         using SqlCommand checkCmd = new(
             "SELECT COUNT(*) FROM dbo.Users WHERE Username = @u", connection);
         checkCmd.Parameters.AddWithValue("@u", username.Trim());
@@ -150,6 +150,8 @@ public static class AppRepository
             return false;
         }
 
+        // Simply save the user - accept any email (no duplicate check on email local-part)
+        // The @ domain is stored as-is; only username is checked for existence
         (string salt, string hash) = PasswordHasher.Hash(password);
 
         using SqlCommand cmd = new(@"

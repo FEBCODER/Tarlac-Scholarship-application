@@ -71,17 +71,17 @@ namespace scholarship_Application.Data
                 using SqlCommand seedApps = new(
                     """
                     INSERT INTO dbo.Applications
-                        (StudentNumber, FullName, Email, ScholarshipType, Gpa, AnnualIncome,
+                        (StudentNumber, FullName, Email, School, ScholarshipType, Gpa, AnnualIncome,
                          Status, SubmittedAt, Remarks, IsRecommended, RecommendedAward, RecommendationReason)
                     VALUES
                         (N'2023-0001', N'Ana Marisol Reyes', N'ana.reyes@tarlac.gov.ph',
-                         N'Merit', 3.80, 350000, N'Under Review', DATEADD(day, -2, SYSUTCDATETIME()),
+                         N'Tarlac State University', N'Merit', 3.80, 350000, N'Under Review', DATEADD(day, -2, SYSUTCDATETIME()),
                          NULL, 1, 50000, N'Meets the merit requirement (GWA >= 3.50).'),
                         (N'2023-0002', N'Jose Miguel Cruz', N'jose.cruz@tarlac.gov.ph',
-                         N'Need-based', 3.10, 180000, N'Submitted', DATEADD(day, -1, SYSUTCDATETIME()),
+                         N'Tarlac City National High School', N'Need-based', 3.10, 180000, N'Submitted', DATEADD(day, -1, SYSUTCDATETIME()),
                          NULL, 1, 80000, N'Household income is within the need-based threshold.'),
                         (N'2023-0003', N'Karla Santos', N'karla.santos@tarlac.gov.ph',
-                         N'General', 2.10, 700000, N'Rejected', DATEADD(day, -3, SYSUTCDATETIME()),
+                         N'Holy Cross College of Tarlac', N'General', 2.10, 700000, N'Rejected', DATEADD(day, -3, SYSUTCDATETIME()),
                          N'Below program requirements.', 0, 0, N'General requires a GWA of at least 2.50.');
                     """, connection);
                 seedApps.ExecuteNonQuery();
@@ -116,6 +116,7 @@ namespace scholarship_Application.Data
                     StudentNumber       nvarchar(20)  NOT NULL,
                     FullName            nvarchar(120) NOT NULL,
                     Email               nvarchar(160) NOT NULL,
+                    School              nvarchar(120) NOT NULL DEFAULT N'',
                     ScholarshipType     nvarchar(50)  NOT NULL,
                     Gpa                 decimal(4,2)  NOT NULL,
                     AnnualIncome        decimal(18,2) NOT NULL,

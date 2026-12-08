@@ -12,6 +12,7 @@ namespace scholarship_Application.Models
         public string FullName { get; set; } = "";
         public string Email { get; set; } = "";
         public string ScholarshipType { get; set; } = "";
+        public string School { get; set; } = "";
         public decimal Gpa { get; set; }
         public decimal AnnualIncome { get; set; }
         public string Status { get; set; } = "Submitted";

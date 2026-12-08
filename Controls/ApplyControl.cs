@@ -12,6 +12,13 @@ namespace scholarship_Application.Controls
 
             cboProgram.Items.AddRange(new object[] { "Merit", "Need-based", "General" });
 
+            cboSchool.Items.AddRange(new object[] {
+                "Tarlac State University",
+                "Tarlac City National High School",
+                "Holy Cross College of Tarlac",
+                "Rizal Memorial Colleges"
+            });
+
             txtFullName.Text = AppSession.FullName;
             txtStudentNumber.Text = AppSession.StudentNumber;
         }
@@ -55,6 +62,7 @@ namespace scholarship_Application.Controls
                 Email = string.IsNullOrWhiteSpace(txtEmail.Text)
                     ? "ana.reyes@tarlac.gov.ph"
                     : txtEmail.Text.Trim(),
+                School = cboSchool.SelectedItem?.ToString() ?? "",
                 ScholarshipType = cboProgram.SelectedItem?.ToString() ?? "Merit",
                 Gpa = nudGwa.Value,
                 AnnualIncome = nudIncome.Value,
@@ -86,6 +94,7 @@ namespace scholarship_Application.Controls
         {
             txtEmail.Clear();
             cboProgram.SelectedIndex = -1;
+            cboSchool.SelectedIndex = -1;
             nudGwa.Value = nudGwa.Minimum;
             nudIncome.Value = 0;
             lblHint.Text = "Select a scholarship program to see its eligibility rule.";

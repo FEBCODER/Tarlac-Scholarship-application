@@ -115,6 +115,8 @@
             pnlForm.Controls.Add(cboProgram);
             pnlForm.Controls.Add(lblRule);
             pnlForm.Controls.Add(lblHint);
+            pnlForm.Controls.Add(lblSchool);
+            pnlForm.Controls.Add(cboSchool);
             pnlForm.Controls.Add(lblGwa);
             pnlForm.Controls.Add(nudGwa);
             pnlForm.Controls.Add(lblIncome);
@@ -209,6 +211,26 @@
             cboProgram.Size = new Size(263, 28);
             cboProgram.TabIndex = 7;
             cboProgram.SelectedIndexChanged += cboProgram_SelectedIndexChanged;
+            // 
+            // lblSchool
+            // 
+            lblSchool.AutoSize = true;
+            lblSchool.ForeColor = Color.FromArgb(105, 115, 130);
+            lblSchool.Location = new Point(18, 210);
+            lblSchool.Name = "lblSchool";
+            lblSchool.Size = new Size(49, 20);
+            lblSchool.TabIndex = 8;
+            lblSchool.Text = "School";
+            // 
+            // cboSchool
+            // 
+            cboSchool.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSchool.FormattingEnabled = true;
+            cboSchool.Location = new Point(18, 193);
+            cboSchool.Margin = new Padding(3, 2, 3, 2);
+            cboSchool.Name = "cboSchool";
+            cboSchool.Size = new Size(263, 28);
+            cboSchool.TabIndex = 9;
             // 
             // lblRule
             // 
@@ -429,6 +451,8 @@
         private System.Windows.Forms.ComboBox cboProgram;
         private System.Windows.Forms.Label lblRule;
         private System.Windows.Forms.Label lblHint;
+        private System.Windows.Forms.ComboBox cboSchool;
+        private System.Windows.Forms.Label lblSchool;
         private System.Windows.Forms.Label lblGwa;
         private System.Windows.Forms.NumericUpDown nudGwa;
         private System.Windows.Forms.Label lblIncome;

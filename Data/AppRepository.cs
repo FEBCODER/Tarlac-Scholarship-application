@@ -86,10 +86,10 @@ public static class AppRepository
         using SqlCommand command = new(
             """
             INSERT INTO dbo.Applications
-                (StudentNumber, FullName, Email, ScholarshipType, Gpa, AnnualIncome,
+                (StudentNumber, FullName, Email, School, ScholarshipType, Gpa, AnnualIncome,
                  Status, SubmittedAt, Remarks, IsRecommended, RecommendedAward, RecommendationReason, Photo)
             VALUES
-                (@student, @name, @email, @type, @gpa, @income,
+                (@student, @name, @email, @school, @type, @gpa, @income,
                  @status, @submitted, @remarks, @recommended, @award, @reason, @photo)
             """, connection);
         Fill(command, application);
@@ -118,6 +118,7 @@ public static class AppRepository
         command.Parameters.AddWithValue("@name", application.FullName);
         command.Parameters.AddWithValue("@email", application.Email);
         command.Parameters.AddWithValue("@type", application.ScholarshipType);
+        command.Parameters.AddWithValue("@school", application.School);
         command.Parameters.AddWithValue("@gpa", application.Gpa);
         command.Parameters.AddWithValue("@income", application.AnnualIncome);
         command.Parameters.AddWithValue("@status", application.Status);

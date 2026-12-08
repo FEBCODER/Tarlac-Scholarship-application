@@ -10,10 +10,12 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
+        // Try username first, then fall back to email
         using SqlCommand command = new(
             "SELECT Id, Username, PasswordHash, Salt, FullName, StudentNumber, IsAdmin " +
-            "FROM dbo.Users WHERE Username = @Username", connection);
+            "FROM dbo.Users WHERE Username = @Username OR Email = @Email", connection);
         command.Parameters.AddWithValue("@Username", username.Trim());
+        command.Parameters.AddWithValue("@Email", username.Trim());
 
         using SqlDataReader reader = command.ExecuteReader();
         if (!reader.Read())

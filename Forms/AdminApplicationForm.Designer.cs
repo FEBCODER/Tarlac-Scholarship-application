@@ -18,231 +18,324 @@ namespace scholarship_Application.Forms
 
         private void InitializeComponent()
         {
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.lblName = new System.Windows.Forms.Label();
-            this.txtFullName = new System.Windows.Forms.TextBox();
-            this.lblStudentNumber = new System.Windows.Forms.Label();
-            this.txtStudentNumber = new System.Windows.Forms.TextBox();
-            this.lblEmail = new System.Windows.Forms.Label();
-            this.txtEmail = new System.Windows.Forms.TextBox();
-            this.lblProgram = new System.Windows.Forms.Label();
-            this.cboProgram = new System.Windows.Forms.ComboBox();
-            this.lblGwa = new System.Windows.Forms.Label();
-            this.nudGwa = new System.Windows.Forms.NumericUpDown();
-            this.lblIncome = new System.Windows.Forms.Label();
-            this.nudIncome = new System.Windows.Forms.NumericUpDown();
-            this.lblPeso = new System.Windows.Forms.Label();
-            this.btnCreate = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.lblPhotoTitle = new System.Windows.Forms.Label();
-            this.picPhoto = new System.Windows.Forms.PictureBox();
-            this.btnPhoto = new System.Windows.Forms.Button();
-            this.ofdPhoto = new System.Windows.Forms.OpenFileDialog();
-            ((System.ComponentModel.ISupportInitialize)(this.nudGwa)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudIncome)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picPhoto)).BeginInit();
-            this.SuspendLayout();
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 13F);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 41, 74);
-            this.lblTitle.Location = new System.Drawing.Point(20, 16);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(158, 25);
-            this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "New application";
-            this.lblName.AutoSize = true;
-            this.lblName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblName.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblName.Location = new System.Drawing.Point(20, 60);
-            this.lblName.Name = "lblName";
-            this.lblName.TabIndex = 1;
-            this.lblName.Text = "Full name";
-            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtFullName.Location = new System.Drawing.Point(20, 82);
-            this.txtFullName.Name = "txtFullName";
-            this.txtFullName.Size = new System.Drawing.Size(340, 30);
-            this.txtFullName.TabIndex = 2;
-            this.lblStudentNumber.AutoSize = true;
-            this.lblStudentNumber.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblStudentNumber.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblStudentNumber.Location = new System.Drawing.Point(20, 122);
-            this.lblStudentNumber.Name = "lblStudentNumber";
-            this.lblStudentNumber.TabIndex = 3;
-            this.lblStudentNumber.Text = "Student number";
-            this.txtStudentNumber.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtStudentNumber.Location = new System.Drawing.Point(20, 144);
-            this.txtStudentNumber.Name = "txtStudentNumber";
-            this.txtStudentNumber.Size = new System.Drawing.Size(340, 30);
-            this.txtStudentNumber.TabIndex = 4;
-            this.lblEmail.AutoSize = true;
-            this.lblEmail.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblEmail.Location = new System.Drawing.Point(20, 184);
-            this.lblEmail.Name = "lblEmail";
-            this.lblEmail.TabIndex = 5;
-            this.lblEmail.Text = "Email";
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.txtEmail.Location = new System.Drawing.Point(20, 206);
-            this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(340, 30);
-            this.txtEmail.TabIndex = 6;
-            this.lblProgram.AutoSize = true;
-            this.lblProgram.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblProgram.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblProgram.Location = new System.Drawing.Point(20, 246);
-            this.lblProgram.Name = "lblProgram";
-            this.lblProgram.TabIndex = 7;
-            this.lblProgram.Text = "Scholarship program";
-            this.cboProgram.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboProgram.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.cboProgram.FormattingEnabled = true;
-            this.cboProgram.Items.AddRange(new object[] { "Merit", "Need-based", "General" });
-            this.cboProgram.Location = new System.Drawing.Point(20, 268);
-            this.cboProgram.Name = "cboProgram";
-            this.cboProgram.Size = new System.Drawing.Size(340, 28);
-            this.cboProgram.TabIndex = 8;
-            this.lblSchoolAdmin.AutoSize = true;
-            this.lblSchoolAdmin.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblSchoolAdmin.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblSchoolAdmin.Location = new System.Drawing.Point(20, 306);
-            this.lblSchoolAdmin.Name = "lblSchoolAdmin";
-            this.lblSchoolAdmin.TabIndex = 14;
-            this.lblSchoolAdmin.Text = "School";
-            this.cboSchoolAdmin.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboSchoolAdmin.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.cboSchoolAdmin.FormattingEnabled = true;
-            this.cboSchoolAdmin.Items.AddRange(new object[] { "Tarlac State University", "Tarlac City National High School", "Holy Cross College of Tarlac", "Rizal Memorial Colleges" });
-            this.cboSchoolAdmin.Location = new System.Drawing.Point(20, 328);
-            this.cboSchoolAdmin.Name = "cboSchoolAdmin";
-            this.cboSchoolAdmin.Size = new System.Drawing.Size(340, 30);
-            this.cboSchoolAdmin.TabIndex = 15;
-            this.lblGwa.AutoSize = true;
-            this.lblGwa.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblGwa.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblGwa.Location = new System.Drawing.Point(20, 306);
-            this.lblGwa.Name = "lblGwa";
-            this.lblGwa.TabIndex = 9;
-            this.lblGwa.Text = "GWA (0.0 - 4.0)";
-            this.nudGwa.DecimalPlaces = 2;
-            this.nudGwa.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.nudGwa.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this.nudGwa.Location = new System.Drawing.Point(20, 328);
-            this.nudGwa.Maximum = new decimal(new int[] { 4, 0, 0, 0 });
-            this.nudGwa.Name = "nudGwa";
-            this.nudGwa.Size = new System.Drawing.Size(120, 30);
-            this.nudGwa.TabIndex = 10;
-            this.lblIncome.AutoSize = true;
-            this.lblIncome.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblIncome.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblIncome.Location = new System.Drawing.Point(165, 306);
-            this.lblIncome.Name = "lblIncome";
-            this.lblIncome.TabIndex = 11;
-            this.lblIncome.Text = "Household income / yr";
-            this.nudIncome.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.nudIncome.Increment = new decimal(new int[] { 10000, 0, 0, 0 });
-            this.nudIncome.Location = new System.Drawing.Point(165, 328);
-            this.nudIncome.Name = "nudIncome";
-            this.nudIncome.Size = new System.Drawing.Size(160, 30);
-            this.nudIncome.TabIndex = 12;
-            this.nudIncome.ThousandsSeparator = true;
-            this.lblPeso.AutoSize = true;
-            this.lblPeso.ForeColor = System.Drawing.Color.FromArgb(105, 115, 130);
-            this.lblPeso.Location = new System.Drawing.Point(332, 332);
-            this.lblPeso.Name = "lblPeso";
-            this.lblPeso.Size = new System.Drawing.Size(36, 17);
-            this.lblPeso.TabIndex = 13;
-            this.lblPeso.Text = "PHP";
-            this.btnCreate.BackColor = System.Drawing.Color.FromArgb(23, 93, 186);
-            this.btnCreate.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCreate.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnCreate.FlatAppearance.BorderSize = 0;
-            this.btnCreate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCreate.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
-            this.btnCreate.ForeColor = System.Drawing.Color.White;
-            this.btnCreate.Location = new System.Drawing.Point(20, 392);
-            this.btnCreate.Name = "btnCreate";
-            this.btnCreate.Size = new System.Drawing.Size(180, 40);
-            this.btnCreate.TabIndex = 14;
-            this.btnCreate.Text = "Add application";
-            this.btnCreate.UseVisualStyleBackColor = false;
-            this.btnCreate.Click += new System.EventHandler(this.btnCreate_Click);
-            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(233, 236, 241);
-            this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(50, 55, 65);
-            this.btnCancel.Location = new System.Drawing.Point(212, 392);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(110, 40);
-            this.btnCancel.TabIndex = 15;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.lblPhotoTitle.AutoSize = true;
-            this.lblPhotoTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.25F);
-            this.lblPhotoTitle.ForeColor = System.Drawing.Color.FromArgb(45, 52, 66);
-            this.lblPhotoTitle.Location = new System.Drawing.Point(390, 60);
-            this.lblPhotoTitle.Name = "lblPhotoTitle";
-            this.lblPhotoTitle.TabIndex = 16;
-            this.lblPhotoTitle.Text = "2x2 ID picture";
-            this.picPhoto.BackColor = System.Drawing.Color.White;
-            this.picPhoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picPhoto.Location = new System.Drawing.Point(390, 82);
-            this.picPhoto.Name = "picPhoto";
-            this.picPhoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picPhoto.Size = new System.Drawing.Size(180, 180);
-            this.picPhoto.TabIndex = 17;
-            this.btnPhoto.BackColor = System.Drawing.Color.FromArgb(233, 236, 241);
-            this.btnPhoto.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPhoto.FlatAppearance.BorderSize = 0;
-            this.btnPhoto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPhoto.ForeColor = System.Drawing.Color.FromArgb(50, 55, 65);
-            this.btnPhoto.Location = new System.Drawing.Point(390, 270);
-            this.btnPhoto.Name = "btnPhoto";
-            this.btnPhoto.Size = new System.Drawing.Size(180, 30);
-            this.btnPhoto.TabIndex = 18;
-            this.btnPhoto.Text = "Choose photo...";
-            this.btnPhoto.UseVisualStyleBackColor = false;
-            this.btnPhoto.Click += new System.EventHandler(this.btnPhoto_Click);
-            this.ofdPhoto.Filter = "Image files (*.jpg, *.png, *.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
-            this.ofdPhoto.Title = "Choose 2x2 picture";
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(600, 452);
-            this.Controls.Add(this.lblTitle);
-            this.Controls.Add(this.lblName);
-            this.Controls.Add(this.txtFullName);
-            this.Controls.Add(this.lblStudentNumber);
-            this.Controls.Add(this.txtStudentNumber);
-            this.Controls.Add(this.lblEmail);
-            this.Controls.Add(this.txtEmail);
-            this.Controls.Add(this.lblProgram);
-            this.Controls.Add(this.cboProgram);
-            this.Controls.Add(this.lblSchoolAdmin);
-            this.Controls.Add(this.cboSchoolAdmin);
-            this.Controls.Add(this.lblGwa);
-            this.Controls.Add(this.nudGwa);
-            this.Controls.Add(this.lblIncome);
-            this.Controls.Add(this.nudIncome);
-            this.Controls.Add(this.lblPeso);
-            this.Controls.Add(this.btnCreate);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.lblPhotoTitle);
-            this.Controls.Add(this.picPhoto);
-            this.Controls.Add(this.btnPhoto);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "AdminApplicationForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "New application";
-            ((System.ComponentModel.ISupportInitialize)(this.nudGwa)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudIncome)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picPhoto)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            lblTitle = new Label();
+            lblName = new Label();
+            txtFullName = new TextBox();
+            lblStudentNumber = new Label();
+            txtStudentNumber = new TextBox();
+            lblEmail = new Label();
+            txtEmail = new TextBox();
+            lblProgram = new Label();
+            cboProgram = new ComboBox();
+            lblGwa = new Label();
+            nudGwa = new NumericUpDown();
+            lblIncome = new Label();
+            nudIncome = new NumericUpDown();
+            lblPeso = new Label();
+            btnCreate = new Button();
+            btnCancel = new Button();
+            lblPhotoTitle = new Label();
+            picPhoto = new PictureBox();
+            btnPhoto = new Button();
+            ofdPhoto = new OpenFileDialog();
+            lblSchooladmin = new Label();
+            cboSchoolAdmin = new ComboBox();
+            ((System.ComponentModel.ISupportInitialize)nudGwa).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudIncome).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picPhoto).BeginInit();
+            SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI Semibold", 13F);
+            lblTitle.ForeColor = Color.FromArgb(24, 41, 74);
+            lblTitle.Location = new Point(18, 12);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(147, 25);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "New application";
+            // 
+            // lblName
+            // 
+            lblName.AutoSize = true;
+            lblName.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblName.ForeColor = Color.FromArgb(45, 52, 66);
+            lblName.Location = new Point(18, 45);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(67, 17);
+            lblName.TabIndex = 1;
+            lblName.Text = "Full name";
+            // 
+            // txtFullName
+            // 
+            txtFullName.Font = new Font("Segoe UI", 10.5F);
+            txtFullName.Location = new Point(18, 62);
+            txtFullName.Margin = new Padding(3, 2, 3, 2);
+            txtFullName.Name = "txtFullName";
+            txtFullName.Size = new Size(298, 26);
+            txtFullName.TabIndex = 2;
+            // 
+            // lblStudentNumber
+            // 
+            lblStudentNumber.AutoSize = true;
+            lblStudentNumber.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblStudentNumber.ForeColor = Color.FromArgb(45, 52, 66);
+            lblStudentNumber.Location = new Point(18, 92);
+            lblStudentNumber.Name = "lblStudentNumber";
+            lblStudentNumber.Size = new Size(108, 17);
+            lblStudentNumber.TabIndex = 3;
+            lblStudentNumber.Text = "Student number";
+            // 
+            // txtStudentNumber
+            // 
+            txtStudentNumber.Font = new Font("Segoe UI", 10.5F);
+            txtStudentNumber.Location = new Point(18, 108);
+            txtStudentNumber.Margin = new Padding(3, 2, 3, 2);
+            txtStudentNumber.Name = "txtStudentNumber";
+            txtStudentNumber.Size = new Size(298, 26);
+            txtStudentNumber.TabIndex = 4;
+            // 
+            // lblEmail
+            // 
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblEmail.ForeColor = Color.FromArgb(45, 52, 66);
+            lblEmail.Location = new Point(18, 138);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(40, 17);
+            lblEmail.TabIndex = 5;
+            lblEmail.Text = "Email";
+            // 
+            // txtEmail
+            // 
+            txtEmail.Font = new Font("Segoe UI", 10.5F);
+            txtEmail.Location = new Point(18, 154);
+            txtEmail.Margin = new Padding(3, 2, 3, 2);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(298, 26);
+            txtEmail.TabIndex = 6;
+            // 
+            // lblProgram
+            // 
+            lblProgram.AutoSize = true;
+            lblProgram.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblProgram.ForeColor = Color.FromArgb(45, 52, 66);
+            lblProgram.Location = new Point(18, 184);
+            lblProgram.Name = "lblProgram";
+            lblProgram.Size = new Size(134, 17);
+            lblProgram.TabIndex = 7;
+            lblProgram.Text = "Scholarship program";
+            // 
+            // cboProgram
+            // 
+            cboProgram.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboProgram.Font = new Font("Segoe UI", 10.5F);
+            cboProgram.FormattingEnabled = true;
+            cboProgram.Items.AddRange(new object[] { "Merit", "Need-based", "General" });
+            cboProgram.Location = new Point(18, 203);
+            cboProgram.Margin = new Padding(3, 2, 3, 2);
+            cboProgram.Name = "cboProgram";
+            cboProgram.Size = new Size(298, 27);
+            cboProgram.TabIndex = 8;
+            // 
+            // lblGwa
+            // 
+            lblGwa.AutoSize = true;
+            lblGwa.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblGwa.ForeColor = Color.FromArgb(45, 52, 66);
+            lblGwa.Location = new Point(18, 290);
+            lblGwa.Name = "lblGwa";
+            lblGwa.Size = new Size(98, 17);
+            lblGwa.TabIndex = 9;
+            lblGwa.Text = "GWA (0.0 - 4.0)";
+            // 
+            // nudGwa
+            // 
+            nudGwa.DecimalPlaces = 2;
+            nudGwa.Font = new Font("Segoe UI", 10.5F);
+            nudGwa.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
+            nudGwa.Location = new Point(18, 309);
+            nudGwa.Margin = new Padding(3, 2, 3, 2);
+            nudGwa.Maximum = new decimal(new int[] { 4, 0, 0, 0 });
+            nudGwa.Name = "nudGwa";
+            nudGwa.Size = new Size(105, 26);
+            nudGwa.TabIndex = 10;
+            // 
+            // lblIncome
+            // 
+            lblIncome.AutoSize = true;
+            lblIncome.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblIncome.ForeColor = Color.FromArgb(45, 52, 66);
+            lblIncome.Location = new Point(144, 290);
+            lblIncome.Name = "lblIncome";
+            lblIncome.Size = new Size(147, 17);
+            lblIncome.TabIndex = 11;
+            lblIncome.Text = "Household income / yr";
+            // 
+            // nudIncome
+            // 
+            nudIncome.Font = new Font("Segoe UI", 10.5F);
+            nudIncome.Increment = new decimal(new int[] { 10000, 0, 0, 0 });
+            nudIncome.Location = new Point(144, 309);
+            nudIncome.Margin = new Padding(3, 2, 3, 2);
+            nudIncome.Maximum = new decimal(new int[] { 1316134911, 2328, 0, 0 });
+            nudIncome.Name = "nudIncome";
+            nudIncome.Size = new Size(140, 26);
+            nudIncome.TabIndex = 12;
+            nudIncome.ThousandsSeparator = true;
+            // 
+            // lblPeso
+            // 
+            lblPeso.AutoSize = true;
+            lblPeso.ForeColor = Color.FromArgb(105, 115, 130);
+            lblPeso.Location = new Point(290, 312);
+            lblPeso.Name = "lblPeso";
+            lblPeso.Size = new Size(30, 15);
+            lblPeso.TabIndex = 13;
+            lblPeso.Text = "PHP";
+            // 
+            // btnCreate
+            // 
+            btnCreate.BackColor = Color.FromArgb(23, 93, 186);
+            btnCreate.Cursor = Cursors.Hand;
+            btnCreate.DialogResult = DialogResult.OK;
+            btnCreate.FlatAppearance.BorderSize = 0;
+            btnCreate.FlatStyle = FlatStyle.Flat;
+            btnCreate.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnCreate.ForeColor = Color.White;
+            btnCreate.Location = new Point(20, 348);
+            btnCreate.Margin = new Padding(3, 2, 3, 2);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(158, 30);
+            btnCreate.TabIndex = 14;
+            btnCreate.Text = "Add application";
+            btnCreate.UseVisualStyleBackColor = false;
+            btnCreate.Click += btnCreate_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.BackColor = Color.FromArgb(233, 236, 241);
+            btnCancel.Cursor = Cursors.Hand;
+            btnCancel.DialogResult = DialogResult.Cancel;
+            btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 10.5F);
+            btnCancel.ForeColor = Color.FromArgb(50, 55, 65);
+            btnCancel.Location = new Point(188, 348);
+            btnCancel.Margin = new Padding(3, 2, 3, 2);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(96, 30);
+            btnCancel.TabIndex = 15;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            // 
+            // lblPhotoTitle
+            // 
+            lblPhotoTitle.AutoSize = true;
+            lblPhotoTitle.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblPhotoTitle.ForeColor = Color.FromArgb(45, 52, 66);
+            lblPhotoTitle.Location = new Point(341, 45);
+            lblPhotoTitle.Name = "lblPhotoTitle";
+            lblPhotoTitle.Size = new Size(92, 17);
+            lblPhotoTitle.TabIndex = 16;
+            lblPhotoTitle.Text = "2x2 ID picture";
+            // 
+            // picPhoto
+            // 
+            picPhoto.BackColor = Color.White;
+            picPhoto.BorderStyle = BorderStyle.FixedSingle;
+            picPhoto.Location = new Point(341, 62);
+            picPhoto.Margin = new Padding(3, 2, 3, 2);
+            picPhoto.Name = "picPhoto";
+            picPhoto.Size = new Size(158, 136);
+            picPhoto.SizeMode = PictureBoxSizeMode.Zoom;
+            picPhoto.TabIndex = 17;
+            picPhoto.TabStop = false;
+            // 
+            // btnPhoto
+            // 
+            btnPhoto.BackColor = Color.FromArgb(233, 236, 241);
+            btnPhoto.Cursor = Cursors.Hand;
+            btnPhoto.FlatAppearance.BorderSize = 0;
+            btnPhoto.FlatStyle = FlatStyle.Flat;
+            btnPhoto.ForeColor = Color.FromArgb(50, 55, 65);
+            btnPhoto.Location = new Point(341, 202);
+            btnPhoto.Margin = new Padding(3, 2, 3, 2);
+            btnPhoto.Name = "btnPhoto";
+            btnPhoto.Size = new Size(158, 22);
+            btnPhoto.TabIndex = 18;
+            btnPhoto.Text = "Choose photo...";
+            btnPhoto.UseVisualStyleBackColor = false;
+            btnPhoto.Click += btnPhoto_Click;
+            // 
+            // ofdPhoto
+            // 
+            ofdPhoto.Filter = "Image files (*.jpg, *.png, *.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
+            ofdPhoto.Title = "Choose 2x2 picture";
+            // 
+            // lblSchooladmin
+            // 
+            lblSchooladmin.AutoSize = true;
+            lblSchooladmin.Font = new Font("Segoe UI Semibold", 9.25F);
+            lblSchooladmin.ForeColor = Color.FromArgb(45, 52, 66);
+            lblSchooladmin.Location = new Point(18, 233);
+            lblSchooladmin.Name = "lblSchooladmin";
+            lblSchooladmin.Size = new Size(48, 17);
+            lblSchooladmin.TabIndex = 19;
+            lblSchooladmin.Text = "School";
+            // 
+            // cboSchoolAdmin
+            // 
+            cboSchoolAdmin.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSchoolAdmin.Font = new Font("Segoe UI", 10.5F);
+            cboSchoolAdmin.FormattingEnabled = true;
+            cboSchoolAdmin.Items.AddRange(new object[] { "Tarlac State University", "UP Manila School of Health Sciences - Tarlac Extension", "Tarlac Provincial College", "Tarlac National High School", "Sto. Cristo Integrated School", "Maliwalo National High School", "Tibag High School", "Central Azucarera de Tarlac National High School", "San Manuel National High School", "Alvindia-Aguso National High School", "Amucao National High School", "Bonifacia G. Soliman High School", "San Juan De Mata High School", "Matatalaib High School", "Baras-Baras High School", "Balibago Primero Integrated School", "Burot Integrated School", "Batang-Batang Integrated School", "Sinait Integrated School", "Armenia Integrated School" });
+            cboSchoolAdmin.Location = new Point(18, 252);
+            cboSchoolAdmin.Margin = new Padding(3, 2, 3, 2);
+            cboSchoolAdmin.Name = "cboSchoolAdmin";
+            cboSchoolAdmin.Size = new Size(298, 27);
+            cboSchoolAdmin.TabIndex = 20;
+            // 
+            // AdminApplicationForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            ClientSize = new Size(525, 389);
+            Controls.Add(lblSchooladmin);
+            Controls.Add(cboSchoolAdmin);
+            Controls.Add(lblTitle);
+            Controls.Add(lblName);
+            Controls.Add(txtFullName);
+            Controls.Add(lblStudentNumber);
+            Controls.Add(txtStudentNumber);
+            Controls.Add(lblEmail);
+            Controls.Add(txtEmail);
+            Controls.Add(lblProgram);
+            Controls.Add(cboProgram);
+            Controls.Add(lblGwa);
+            Controls.Add(nudGwa);
+            Controls.Add(lblIncome);
+            Controls.Add(nudIncome);
+            Controls.Add(lblPeso);
+            Controls.Add(btnCreate);
+            Controls.Add(btnCancel);
+            Controls.Add(lblPhotoTitle);
+            Controls.Add(picPhoto);
+            Controls.Add(btnPhoto);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(3, 2, 3, 2);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "AdminApplicationForm";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "New application";
+            ((System.ComponentModel.ISupportInitialize)nudGwa).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudIncome).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picPhoto).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
 
@@ -258,10 +351,7 @@ namespace scholarship_Application.Forms
         private System.Windows.Forms.Label lblGwa;
         private System.Windows.Forms.NumericUpDown nudGwa;
         private System.Windows.Forms.Label lblIncome;
-        private System.Windows.Forms.Label lblSchoolAdmin;
         private System.Windows.Forms.NumericUpDown nudIncome;
-        private System.Windows.Forms.ComboBox cboSchoolAdmin;
-        private System.Windows.Forms.ComboBox cboSchool;
         private System.Windows.Forms.Label lblPeso;
         private System.Windows.Forms.Button btnCreate;
         private System.Windows.Forms.Button btnCancel;
@@ -269,5 +359,7 @@ namespace scholarship_Application.Forms
         private System.Windows.Forms.PictureBox picPhoto;
         private System.Windows.Forms.Button btnPhoto;
         private System.Windows.Forms.OpenFileDialog ofdPhoto;
+        private Label lblSchooladmin;
+        private ComboBox cboSchoolAdmin;
     }
 }

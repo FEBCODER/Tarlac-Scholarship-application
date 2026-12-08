@@ -10,12 +10,12 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
-        // Accept: full username, OR full email, OR local-part before '@' in email
-        // This allows login with any of: 'admin', 'ana.reyes@tarlac.gov.ph', or 'ana.reyes'
+        // Try username, or match the part before '@' in the stored email
+        // This allows login with just the local-part (e.g. 'ana.reyes') when
+        // the full email is 'ana.reyes@tarlac.gov.ph' (any domain after @)
         using SqlCommand command = new(
             "SELECT Id, Username, PasswordHash, Salt, FullName, StudentNumber, IsAdmin " +
             "FROM dbo.Users WHERE Username = @Username " +
-            "   OR Email = @Username " +
             "   OR LEFT(Email, CHARINDEX('@', Email + '@') - 1) = @Username", connection);
         command.Parameters.AddWithValue("@Username", username.Trim());
 
@@ -141,7 +141,7 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
-        // Check if username already exists
+        // Check if username already exists (username = local-part before @)
         using SqlCommand checkCmd = new(
             "SELECT COUNT(*) FROM dbo.Users WHERE Username = @u", connection);
         checkCmd.Parameters.AddWithValue("@u", username.Trim());
@@ -150,10 +150,8 @@ public static class AppRepository
             return false;
         }
 
-        // Simply save the user - accept any email (no duplicate check on email local-part)
-        // The @ domain is stored as-is; only username is checked for existence
         (string salt, string hash) = PasswordHasher.Hash(password);
-         
+
         using SqlCommand cmd = new(@"
             INSERT INTO dbo.Users (Username, PasswordHash, Salt, FullName, Email, StudentNumber, IsAdmin)
             VALUES (@u, @p, @s, @f, @e, @sn, @ia)", connection);

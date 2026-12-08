@@ -114,6 +114,8 @@ namespace scholarship_Application.Controls
                 RefreshData();
             }
         }
+
+        
     }
 }
 

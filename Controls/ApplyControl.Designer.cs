@@ -233,7 +233,7 @@
             // 
             lblGwa.AutoSize = true;
             lblGwa.ForeColor = Color.FromArgb(105, 115, 130);
-            lblGwa.Location = new Point(18, 236);
+            lblGwa.Location = new Point(12, 230);
             lblGwa.Name = "lblGwa";
             lblGwa.Size = new Size(111, 20);
             lblGwa.TabIndex = 10;
@@ -254,7 +254,7 @@
             // 
             lblIncome.AutoSize = true;
             lblIncome.ForeColor = Color.FromArgb(105, 115, 130);
-            lblIncome.Location = new Point(153, 236);
+            lblIncome.Location = new Point(153, 230);
             lblIncome.Name = "lblIncome";
             lblIncome.Size = new Size(165, 20);
             lblIncome.TabIndex = 11;
@@ -265,6 +265,7 @@
             nudIncome.Increment = new decimal(new int[] { 10000, 0, 0, 0 });
             nudIncome.Location = new Point(153, 252);
             nudIncome.Margin = new Padding(3, 2, 3, 2);
+            nudIncome.Maximum = new decimal(new int[] { -559939584, 902409669, 54, 0 });
             nudIncome.Name = "nudIncome";
             nudIncome.Size = new Size(136, 27);
             nudIncome.TabIndex = 13;

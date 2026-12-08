@@ -45,6 +45,7 @@
             pnlMain.Controls.Add(chkShow);
             pnlMain.Controls.Add(lblError);
             pnlMain.Controls.Add(btnSignIn);
+            pnlMain.Controls.Add(btnRegister);
             pnlMain.Controls.Add(lblHelper);
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(0, 0);
@@ -134,6 +135,20 @@
             btnSignIn.Text = "Sign in";
             btnSignIn.UseVisualStyleBackColor = false;
             btnSignIn.Click += btnSignIn_Click;
+            btnRegister.BackColor = Color.FromArgb(148, 163, 184);
+            btnRegister.Cursor = Cursors.Hand;
+            btnRegister.FlatAppearance.BorderSize = 0;
+            btnRegister.FlatStyle = FlatStyle.Flat;
+            btnRegister.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnRegister.ForeColor = Color.White;
+            btnRegister.Location = new Point(42, 322);
+            btnRegister.Margin = new Padding(3, 2, 3, 2);
+            btnRegister.Name = "btnRegister";
+            btnRegister.Size = new Size(289, 32);
+            btnRegister.TabIndex = 11;
+            btnRegister.Text = "Create new account";
+            btnRegister.UseVisualStyleBackColor = false;
+            btnRegister.Click += btnRegister_Click;
             lblHelper.Location = new Point(0, 0);
             lblHelper.Name = "lblHelper";
             lblHelper.Size = new Size(100, 23);
@@ -194,6 +209,7 @@
         private System.Windows.Forms.CheckBox chkShow;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnSignIn;
+        private System.Windows.Forms.Button btnRegister;
         private System.Windows.Forms.Label lblHelper;
         private System.Windows.Forms.Label lblBannerTitle;
         private System.Windows.Forms.Label lblBannerQuote;

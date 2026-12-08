@@ -17,6 +17,7 @@
         private void InitializeComponent()
         {
             pnlMain = new Panel();
+            Create_New_AccountBTN = new Button();
             lblBrand = new Label();
             lblTitle = new Label();
             lblSubtitle = new Label();
@@ -34,7 +35,11 @@
             pnlMain.SuspendLayout();
             pnlBanner.SuspendLayout();
             SuspendLayout();
+            // 
+            // pnlMain
+            // 
             pnlMain.BackColor = Color.White;
+            pnlMain.Controls.Add(Create_New_AccountBTN);
             pnlMain.Controls.Add(lblBrand);
             pnlMain.Controls.Add(lblTitle);
             pnlMain.Controls.Add(lblSubtitle);
@@ -45,6 +50,7 @@
             pnlMain.Controls.Add(chkShow);
             pnlMain.Controls.Add(lblError);
             pnlMain.Controls.Add(btnSignIn);
+            pnlMain.Controls.Add(Create_New_AccountBTN);
             pnlMain.Controls.Add(lblHelper);
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(0, 0);
@@ -52,6 +58,26 @@
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(482, 420);
             pnlMain.TabIndex = 1;
+            // 
+            // Create_New_AccountBTN
+            // 
+            Create_New_AccountBTN.BackColor = Color.Gray;
+            Create_New_AccountBTN.Cursor = Cursors.Hand;
+            Create_New_AccountBTN.FlatAppearance.BorderSize = 0;
+            Create_New_AccountBTN.FlatStyle = FlatStyle.Flat;
+            Create_New_AccountBTN.Font = new Font("Segoe UI Semibold", 10.5F);
+            Create_New_AccountBTN.ForeColor = Color.White;
+            Create_New_AccountBTN.Location = new Point(42, 318);
+            Create_New_AccountBTN.Margin = new Padding(3, 2, 3, 2);
+            Create_New_AccountBTN.Name = "Create_New_AccountBTN";
+            Create_New_AccountBTN.Size = new Size(289, 32);
+            Create_New_AccountBTN.TabIndex = 11;
+            Create_New_AccountBTN.Text = "Register";
+            Create_New_AccountBTN.UseVisualStyleBackColor = false;
+            Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
+            // 
+            // lblBrand
+            // 
             lblBrand.AutoSize = true;
             lblBrand.Font = new Font("Segoe UI Semibold", 9F);
             lblBrand.ForeColor = Color.FromArgb(23, 93, 186);
@@ -60,6 +86,9 @@
             lblBrand.Size = new Size(178, 15);
             lblBrand.TabIndex = 0;
             lblBrand.Text = "CITY GOVERNMENT OF TARLAC";
+            // 
+            // lblTitle
+            // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(24, 41, 74);
@@ -68,6 +97,9 @@
             lblTitle.Size = new Size(168, 38);
             lblTitle.TabIndex = 1;
             lblTitle.Text = "Scholarship";
+            // 
+            // lblSubtitle
+            // 
             lblSubtitle.AutoSize = true;
             lblSubtitle.ForeColor = Color.FromArgb(105, 115, 130);
             lblSubtitle.Location = new Point(42, 119);
@@ -75,6 +107,9 @@
             lblSubtitle.Size = new Size(316, 15);
             lblSubtitle.TabIndex = 2;
             lblSubtitle.Text = "Application and Management System - sign in to continue";
+            // 
+            // lblUserEmail
+            // 
             lblUserEmail.AutoSize = true;
             lblUserEmail.Font = new Font("Segoe UI Semibold", 9.25F);
             lblUserEmail.ForeColor = Color.FromArgb(45, 52, 66);
@@ -83,12 +118,18 @@
             lblUserEmail.Size = new Size(122, 17);
             lblUserEmail.TabIndex = 3;
             lblUserEmail.Text = "Username or email";
+            // 
+            // txtUsername
+            // 
             txtUsername.Font = new Font("Segoe UI", 11F);
             txtUsername.Location = new Point(42, 164);
             txtUsername.Margin = new Padding(3, 2, 3, 2);
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(289, 27);
             txtUsername.TabIndex = 4;
+            // 
+            // lblPassword
+            // 
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI Semibold", 9.25F);
             lblPassword.ForeColor = Color.FromArgb(45, 52, 66);
@@ -97,6 +138,9 @@
             lblPassword.Size = new Size(66, 17);
             lblPassword.TabIndex = 5;
             lblPassword.Text = "Password";
+            // 
+            // txtPassword
+            // 
             txtPassword.Font = new Font("Segoe UI", 11F);
             txtPassword.Location = new Point(42, 213);
             txtPassword.Margin = new Padding(3, 2, 3, 2);
@@ -104,6 +148,9 @@
             txtPassword.Size = new Size(289, 27);
             txtPassword.TabIndex = 6;
             txtPassword.UseSystemPasswordChar = true;
+            // 
+            // chkShow
+            // 
             chkShow.AutoSize = true;
             chkShow.Font = new Font("Segoe UI", 8.75F);
             chkShow.ForeColor = Color.FromArgb(105, 115, 130);
@@ -115,11 +162,17 @@
             chkShow.Text = "Show password";
             chkShow.UseVisualStyleBackColor = true;
             chkShow.CheckedChanged += chkShow_CheckedChanged;
+            // 
+            // lblError
+            // 
             lblError.ForeColor = Color.FromArgb(199, 56, 56);
             lblError.Location = new Point(42, 261);
             lblError.Name = "lblError";
             lblError.Size = new Size(289, 16);
             lblError.TabIndex = 8;
+            // 
+            // btnSignIn
+            // 
             btnSignIn.BackColor = Color.FromArgb(23, 93, 186);
             btnSignIn.Cursor = Cursors.Hand;
             btnSignIn.FlatAppearance.BorderSize = 0;
@@ -134,10 +187,33 @@
             btnSignIn.Text = "Sign in";
             btnSignIn.UseVisualStyleBackColor = false;
             btnSignIn.Click += btnSignIn_Click;
+            // 
+            // Create_New_AccountBTN
+            // 
+            Create_New_AccountBTN.BackColor = Color.FromArgb(148, 163, 184);
+            Create_New_AccountBTN.Cursor = Cursors.Hand;
+            Create_New_AccountBTN.FlatAppearance.BorderSize = 0;
+            Create_New_AccountBTN.FlatStyle = FlatStyle.Flat;
+            Create_New_AccountBTN.Font = new Font("Segoe UI Semibold", 10.5F);
+            Create_New_AccountBTN.ForeColor = Color.White;
+            Create_New_AccountBTN.Location = new Point(42, 322);
+            Create_New_AccountBTN.Margin = new Padding(3, 2, 3, 2);
+            Create_New_AccountBTN.Name = "Create_New_AccountBTN";
+            Create_New_AccountBTN.Size = new Size(289, 32);
+            Create_New_AccountBTN.TabIndex = 11;
+            Create_New_AccountBTN.Text = "Create new account";
+            Create_New_AccountBTN.UseVisualStyleBackColor = false;
+            Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
+            // 
+            // lblHelper
+            // 
             lblHelper.Location = new Point(0, 0);
             lblHelper.Name = "lblHelper";
             lblHelper.Size = new Size(100, 23);
             lblHelper.TabIndex = 10;
+            // 
+            // pnlBanner
+            // 
             pnlBanner.BackColor = Color.FromArgb(24, 41, 74);
             pnlBanner.Controls.Add(lblBannerTitle);
             pnlBanner.Controls.Add(lblBannerQuote);
@@ -147,6 +223,9 @@
             pnlBanner.Name = "pnlBanner";
             pnlBanner.Size = new Size(236, 420);
             pnlBanner.TabIndex = 0;
+            // 
+            // lblBannerTitle
+            // 
             lblBannerTitle.AutoSize = true;
             lblBannerTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblBannerTitle.ForeColor = Color.White;
@@ -155,12 +234,18 @@
             lblBannerTitle.Size = new Size(100, 25);
             lblBannerTitle.TabIndex = 0;
             lblBannerTitle.Text = "Tarlac City";
+            // 
+            // lblBannerQuote
+            // 
             lblBannerQuote.ForeColor = Color.FromArgb(150, 168, 196);
             lblBannerQuote.Location = new Point(21, 152);
             lblBannerQuote.Name = "lblBannerQuote";
             lblBannerQuote.Size = new Size(192, 56);
             lblBannerQuote.TabIndex = 1;
             lblBannerQuote.Text = "Every Tarlaceno student deserves a chance to finish school.";
+            // 
+            // LoginForm
+            // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
@@ -197,5 +282,6 @@
         private System.Windows.Forms.Label lblHelper;
         private System.Windows.Forms.Label lblBannerTitle;
         private System.Windows.Forms.Label lblBannerQuote;
+        private Button Create_New_AccountBTN;
     }
 }

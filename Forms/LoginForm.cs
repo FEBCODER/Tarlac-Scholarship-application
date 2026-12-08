@@ -30,20 +30,20 @@ public partial class LoginForm : Form
 
     private void btnSignIn_Click(object sender, EventArgs e)
     {
-        string username = txtUsername.Text.Trim();
+        string loginInput = txtUsername.Text.Trim();
         string password = txtPassword.Text.Trim();
-        if (username.Length == 0)
+        if (loginInput.Length == 0)
         {
-            lblError.Text = "Type a username to continue.";
+            lblError.Text = "Type a username or email to continue.";
             txtUsername.Focus();
             return;
         }
 
-        User? user = scholarship_Application.Data.AppRepository.SignIn(username, password);
+        User? user = scholarship_Application.Data.AppRepository.SignIn(loginInput, password);
 
         if (user is null)
         {
-            lblError.Text = "Wrong username or password.";
+            lblError.Text = "Wrong username/email or password.";
             txtPassword.Clear();
             txtPassword.Focus();
             return;
@@ -72,6 +72,7 @@ public partial class LoginForm : Form
         txtPassword.Clear();
         lblError.Text = "";
     }
+
 
     public void Reset()
     {

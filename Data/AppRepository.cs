@@ -5,7 +5,7 @@ namespace scholarship_Application.Data
 {
     public static class AppRepository
     {
-        public static User? SignIn(string username, string password)
+        public static User? SignIn(string loginInput, string password)
         {
             using SqlConnection connection = Db.Open();
 
@@ -14,9 +14,9 @@ namespace scholarship_Application.Data
                 SELECT Id, Username, PasswordHash, Salt, FullName,
                        ISNULL(StudentNumber, '') AS StudentNumber, IsAdmin
                 FROM dbo.Users
-                WHERE Username = @username
+                WHERE Username = @login OR Email = @login
                 """, connection);
-            command.Parameters.AddWithValue("@username", username.Trim());
+            command.Parameters.AddWithValue("@login", loginInput.Trim());
 
             using SqlDataReader reader = command.ExecuteReader();
             if (!reader.Read() || !PasswordHasher.Verify(password, reader.GetString(3), reader.GetString(2)))
@@ -77,7 +77,15 @@ namespace scholarship_Application.Data
 
             string where = "WHERE (@student = '' OR StudentNumber = @student)" +
                            " AND (@status = N'All' OR Status = @status)";
-            using SqlCommand command = new($"SELECT * FROM dbo.Applications {where}", connection);
+            using SqlCommand command = new(
+                $"""
+                SELECT Id, StudentNumber, FullName, Email, ScholarshipType,
+                       Gpa, AnnualIncome, Status, SubmittedAt, Remarks,
+                       IsRecommended, RecommendedAward, RecommendationReason, Photo
+                FROM dbo.Applications
+                {where}
+                ORDER BY SubmittedAt DESC
+                """, connection);
             command.Parameters.AddWithValue("@student", studentNumber ?? "");
             command.Parameters.AddWithValue("@status", status ?? "All");
 
@@ -87,24 +95,32 @@ namespace scholarship_Application.Data
                 rows.Add(new ScholarshipApplication
                 {
                     Id = reader.GetInt32(0),
-                    StudentNumber = reader.GetString(1),
-                    FullName = reader.GetString(2),
-                    Email = reader.GetString(3),
-                    ScholarshipType = reader.GetString(4),
-                    Gpa = decimal.TryParse(reader.GetString(5), out var gpaVal) ? gpaVal : 0,
-                    AnnualIncome = decimal.TryParse(reader.GetString(6), out var incomeVal) ? incomeVal : 0,
-                    Status = reader.GetString(7),
+                    StudentNumber = reader.IsDBNull(1) ? "" : reader.GetString(1),
+                    FullName = reader.IsDBNull(2) ? "" : reader.GetString(2),
+                    Email = reader.IsDBNull(3) ? "" : reader.GetString(3),
+                    ScholarshipType = reader.IsDBNull(4) ? "" : reader.GetString(4),
+                    Gpa = ReadDecimalSafe(reader, 5),
+                    AnnualIncome = ReadDecimalSafe(reader, 6),
+                    Status = reader.IsDBNull(7) ? "" : reader.GetString(7),
                     SubmittedAt = reader.GetDateTime(8),
                     Remarks = reader.IsDBNull(9) ? "" : reader.GetString(9),
-                    IsRecommended = reader.GetBoolean(10),
-                    RecommendedAward = decimal.TryParse(reader.GetString(11), out var awardVal) ? awardVal : 0,
-                    RecommendationReason = reader.GetString(12),
+                    IsRecommended = !reader.IsDBNull(10) && reader.GetBoolean(10),
+                    RecommendedAward = ReadDecimalSafe(reader, 11),
+                    RecommendationReason = reader.IsDBNull(12) ? "" : reader.GetString(12),
                     Photo = ImageStore.ToImage(reader.IsDBNull(13) ? null : (byte[])reader[13]),
                 });
             }
 
-            return rows.OrderByDescending(a => a.SubmittedAt).ToList();
+            return rows;
         }
+
+        private static decimal ReadDecimalSafe(SqlDataReader reader, int index)
+        {
+            if (reader.IsDBNull(index)) return 0m;
+            object val = reader.GetValue(index);
+            return decimal.TryParse(val.ToString(), out decimal result) ? result : 0m;
+        }
+
 
         public static void Add(ScholarshipApplication application)
         {

@@ -13,8 +13,8 @@ public partial class LoginForm : Form
         var btnRegister = new Button
         {
             Text = "Create new account",
-            Location = new Point(10, 330),
-            Size = new Size(150, 30),
+            Location = new Point(42, 322),
+            Size = new Size(289, 32),
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.FromArgb(148, 163, 184),
             ForeColor = Color.White
@@ -25,7 +25,7 @@ public partial class LoginForm : Form
             var reg = new RegisterForm();
             reg.ShowDialog();
         };
-        Controls.Add(btnRegister);
+        pnlMain.Controls.Add(btnRegister);
     }
 
     private void LoginForm_Load(object sender, EventArgs e)

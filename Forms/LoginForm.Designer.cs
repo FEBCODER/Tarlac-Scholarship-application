@@ -188,6 +188,7 @@
             Create_New_AccountBTN.Text = "Create new account";
             Create_New_AccountBTN.UseVisualStyleBackColor = false;
             Create_New_AccountBTN.Click += Create_New_AccountBTN_Click;
+            forgetpasswordBTN.Click += forgetpasswordBTN_Click;
             // 
             // lblHelper
             // 

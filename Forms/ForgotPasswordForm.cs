@@ -10,6 +10,7 @@ namespace scholarship_Application.Forms
 {
     public partial class ForgotPasswordForm : Form
     {
+        private DateTime _codeExpiry = DateTime.MinValue;
 
         public ForgotPasswordForm()
         {
@@ -106,8 +107,9 @@ namespace scholarship_Application.Forms
                 username = input.Split('@')[0];
             }
 
-            // Add user with new password
-            bool success = AppRepository.AddUser(username, newPassword, "", input + "@tarlac.gov.ph", "", false);
+            // Update user's password in database (uses new ResetPassword method)
+            // This updates the existing user rather than creating a new one
+            bool success = AppRepository.ResetPassword(username, newPassword);
 
             if (success)
             {
@@ -116,7 +118,7 @@ namespace scholarship_Application.Forms
             }
             else
             {
-                MessageBox.Show(owner, "Username already exists. Please login instead.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(owner, "Username not found. Please register or login instead.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
         }

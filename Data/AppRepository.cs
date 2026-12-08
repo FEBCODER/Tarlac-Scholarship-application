@@ -141,7 +141,7 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
-        // Check if username already exists (username = local-part before @)
+        // Check if username already exists
         using SqlCommand checkCmd = new(
             "SELECT COUNT(*) FROM dbo.Users WHERE Username = @u", connection);
         checkCmd.Parameters.AddWithValue("@u", username.Trim());
@@ -150,16 +150,8 @@ public static class AppRepository
             return false;
         }
 
-        // Check if email local-part already exists (ignore @ domain)
-        // e.g., 'ana.reyes' matches both 'ana.reyes@tarlac.gov.ph' and 'ana.reyes@school.edu.ph'
-        using SqlCommand checkEmail = new(
-            "SELECT COUNT(*) FROM dbo.Users WHERE LEFT(Email, CHARINDEX('@', Email + '@') - 1) = @localpart", connection);
-        checkEmail.Parameters.AddWithValue("@localpart", username.Trim());
-        if ((int)checkEmail.ExecuteScalar() > 0)
-        {
-            return false;
-        }
-
+        // Simply save the user - accept any email (no duplicate check on email local-part)
+        // The @ domain is stored as-is; only username is checked for existence
         (string salt, string hash) = PasswordHasher.Hash(password);
 
         using SqlCommand cmd = new(@"

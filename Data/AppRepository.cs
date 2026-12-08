@@ -10,13 +10,10 @@ public static class AppRepository
     {
         using SqlConnection connection = Db.Open();
 
-        // Accept: full username, OR full email, OR local-part before '@' in email
-        // This allows login with any of: 'admin', 'ana.reyes@tarlac.gov.ph', or 'ana.reyes'
+        // Old system: only check Username (no email support)
         using SqlCommand command = new(
             "SELECT Id, Username, PasswordHash, Salt, FullName, StudentNumber, IsAdmin " +
-            "FROM dbo.Users WHERE Username = @Username " +
-            "   OR Email = @Username " +
-            "   OR LEFT(Email, CHARINDEX('@', Email + '@') - 1) = @Username", connection);
+            "FROM dbo.Users WHERE Username = @Username", connection);
         command.Parameters.AddWithValue("@Username", username.Trim());
 
         using SqlDataReader reader = command.ExecuteReader();

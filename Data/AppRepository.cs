@@ -69,6 +69,37 @@ namespace scholarship_Application.Data
             return true;
         }
 
+        /// <summary>
+        /// Resets a user's password by updating the PasswordHash and Salt in the database.
+        /// The username is matched case-insensitively after trimming.
+        /// </summary>
+        /// <param name="username">The username to reset the password for</param>
+        /// <param name="newPassword">The new password to set (minimum 6 characters recommended)</param>
+        /// <returns>true if the password was successfully reset, false if user not found</returns>
+        public static bool ResetPassword(string username, string newPassword)
+        {
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(newPassword))
+            {
+                return false;
+            }
+
+            using SqlConnection connection = Db.Open();
+
+            (string salt, string hash) = PasswordHasher.Hash(newPassword);
+
+            using SqlCommand command = new(@"
+                UPDATE dbo.Users
+                SET PasswordHash = @p, Salt = @s
+                WHERE Username = @u", connection);
+
+            command.Parameters.AddWithValue("@p", hash);
+            command.Parameters.AddWithValue("@s", salt);
+            command.Parameters.AddWithValue("@u", username.Trim());
+
+            int rowsAffected = command.ExecuteNonQuery();
+            return rowsAffected > 0;
+        }
+
         public static List<ScholarshipApplication> List(string? studentNumber, string status)
         {
             List<ScholarshipApplication> rows = [];

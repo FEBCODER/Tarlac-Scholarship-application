@@ -1,6 +1,41 @@
+# Visual Studio build output
 bin/
 obj/
+
+# Visual Studio IDE settings
 .vs/
-*.user
+
+# Publish output
+publish/
+
+# Logs
+*.log
+Logs/
+
+# User secrets
+appsettings.Development.json
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# NuGet
+*.nupkg
+**/[Nn]uGetPackages/*
+
+# Visual Studio user-specific files
+*.csproj.user
 *.suo
-*.pdf
